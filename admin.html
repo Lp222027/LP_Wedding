@@ -195,7 +195,8 @@ const GROUPS = [
   { n:'02', title:'การ์ดเชิญ', goto:'invite', toggle:'invite', items:[
     T('bar2','ป้ายเล็กมุมขวา'), T('estLabel','ตราด้านซ้าย (EST.)'), T('estYear','ตราด้านขวา (ปี)'), T('inviteTh','ข้อความเชิญ',1),
     T('name1','ชื่อ-นามสกุล คนที่ 1'), T('andTh','คำเชื่อม (และ)'), T('name2','ชื่อ-นามสกุล คนที่ 2'),
-    T('venueName','ชื่อสถานที่ (ใช้ทั้งเว็บ)'), T('dateTh','วันที่ภาษาไทย (ใช้ทั้งเว็บ)'), T('mapBtn','ข้อความปุ่มแผนที่') ]},
+    T('venueName','ชื่อสถานที่ (ใช้ทั้งเว็บ)'), T('dateTh','วันที่ภาษาไทย (ใช้ทั้งเว็บ)'), T('mapBtn','ข้อความปุ่มแผนที่'),
+    T('footerNote','บรรทัดขออภัย (ใต้ปุ่มแผนที่)'), T('tag','แฮชแท็ก') ]},
   { n:'03', title:'กำหนดการ', goto:'schedule', toggle:'schedule', items:[
     T('bar3','ป้ายเล็กมุมขวา'), T('schedTitle','หัวข้อ'), T('schedSub','คำอธิบายใต้หัวข้อ') ], list:'timeline' },
   { n:'04', title:'Dress code', goto:'dress', toggle:'dress', items:[
@@ -206,7 +207,6 @@ const GROUPS = [
     T('bar6','ป้ายเล็กมุมขวา'), T('rsvpTitle','หัวข้อตัวเขียน'), T('rsvpSub','คำอธิบายใต้หัวข้อ'), T('rsvpNote','หมายเหตุ เช่น กรุณาตอบภายในวันที่ … (เว้นว่างได้)'),
     T('thanksScript','ข้อความตัวเขียนหลังส่ง'), T('thanksYesTitle','หัวข้อเมื่อตอบ "ยินดีเข้าร่วม"'), T('thanksYesText','ข้อความเมื่อ "ยินดีเข้าร่วม" ({name} = ชื่อแขก)',1),
     T('thanksNoTitle','หัวข้อเมื่อตอบ "ไม่สะดวก"'), T('thanksNoText','ข้อความเมื่อ "ไม่สะดวก"',1) ]},
-  { title:'ปิดท้าย และท้ายหน้า', goto:'footer', toggle:'closing', toggleLabel:'แสดงแถบรูปปิดท้าย', items:[ T('tag','แฮชแท็ก (ท้ายหน้า)'), T('footerNote','ข้อความท้ายสุด') ]},
   { title:'รูปภาพ', goto:'invite', custom:'photos' },
   { title:'วิดีโอเปิดซองและเพลง', goto:'intro', custom:'media' },
   { title:'สีของเว็บ', goto:'save', custom:'theme' }
@@ -215,8 +215,7 @@ const PHOTO_SLOTS = [
   { k:'poster', name:'ภาพนิ่งซองปิด (ก่อนแตะเปิด)', hint:'แนวตั้ง 9:16 ใช้เฟรมแรกของวิดีโอเปิดซอง (ใช้คู่กับวิดีโอเท่านั้น)', goto:'intro', max:1600 },
   { k:'portrait', name:'การ์ดเชิญ (ข้างข้อความ)', hint:'แนวตั้ง 2:3', goto:'invite', max:1400 },
   { k:'pageBg', name:'พื้นหลังกำหนดการ', hint:'รูปวิวหรือต้นไม้ แนวตั้ง จะถูกทำให้มืดลง', goto:'schedule', max:1600 },
-  { k:'detail', name:'Dress code (รูปเล็ก)', hint:'แนวตั้ง 4:5', goto:'dress', max:1000 },
-  { k:'closing', name:'ปิดท้าย (เต็มจอ)', hint:'แนวนอน กว้าง 1600px ขึ้นไป', goto:'closing', max:2000 }
+  { k:'detail', name:'Dress code (รูปเล็ก)', hint:'แนวตั้ง 4:5', goto:'dress', max:1000 }
 ];
 const THEME_NAMES = { white:'พื้นขาว (Save the Date / ท้ายหน้า)', paper:'พื้นครีม (การ์ดเชิญ / RSVP)', ink:'ตัวอักษร', olive:'เขียวมะกอก (ซอง / ปุ่ม)', moss:'เขียวกระดาษ (Dress code)', film:'สีแถบฟิล์ม' };
 const slotObj = k => k === 'pageBg' ? (S.pageBg = S.pageBg || {}) : (S.photos[k] = S.photos[k] || { src:'', focus:'50% 50%' });

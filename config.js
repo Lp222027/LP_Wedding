@@ -12,7 +12,7 @@ window.SITE = {
 
   "theme": { "white": "#fdfcf8", "paper": "#f5f2ea", "ink": "#22231b", "olive": "#5b582c", "moss": "#68663f", "film": "#1d1b16" },
 
-  "sections": { "save": true, "invite": true, "schedule": true, "dress": true, "gallery": true, "rsvp": true, "closing": true },
+  "sections": { "save": true, "invite": true, "schedule": true, "dress": true, "gallery": true, "rsvp": true },
 
   "text": {
     "introEyebrow": "The wedding of",
@@ -71,9 +71,9 @@ window.SITE = {
   },
 
   "timeline": [
-    { "time": "14.00", "th": "พิธียกน้ำชา", "en": "Tea ceremony", "icon": "teapot" },
-    { "time": "15.00", "th": "พิธีกล่าวคำสัญญาและแลกแหวน", "en": "Vows & ring exchange", "icon": "ringbox" },
-    { "time": "18.30", "th": "รับประทานอาหารเย็นร่วมกัน", "en": "Dinner together", "icon": "cherub" }
+    { "time": "14.00", "th": "พิธียกน้ำชาและแลกแหวน", "en": "Tea and Vow Ceremony", "icon": "teapot" },
+    { "time": "18.00", "th": "ถ่ายภาพกับบ่าวสาว", "en": "Photo Session", "icon": "camera" },
+    { "time": "19.00", "th": "รับประทานอาหารเย็น", "en": "Dinner", "icon": "coupes" }
   ],
 
   "dress": [

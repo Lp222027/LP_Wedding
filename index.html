@@ -187,11 +187,6 @@ img.alogo:not([src]){visibility:hidden}
 .sched .pin::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(14,16,9,var(--dim,.58));pointer-events:none}
 .sched.noimg .pin::after{display:none}
 /* motion: หัวข้อค้างกลางจอ แล้วเวลาขึ้นทีละช่วงตามการเลื่อน */
-.sc .sec.sched{height:calc(100vh + 130vh);height:calc(100svh + 130svh)}
-.sc .sched .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:64px;padding-bottom:40px}
-.sc .tl li{opacity:calc(.14 + .86 * var(--q,0));transform:translateY(calc((1 - var(--q,0)) * 16px))}
-.sc .tl li .dot::before{transform:scaleY(var(--q,0));transform-origin:50% 0}
-.sc .tl li .dot::after{transform:scale(var(--q,0))}
 .tl li .t{transition:color .4s ease}
 .tl li.cur .t{color:#fff2b7}
 .sched h2{font:italic 500 clamp(42px,11.4vw,80px)/1.06 var(--ital);text-wrap:balance}
@@ -294,6 +289,9 @@ textarea.fi{min-height:92px;resize:vertical;border:1px solid #7a7b6c;padding:10p
 .fi[aria-invalid=true]{border-color:#9c2b1c}
 fieldset{border:0;margin-top:26px;min-width:0}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.choice.three{grid-template-columns:1fr 1fr 1fr}
+.choice.three label{flex-direction:column;gap:2px;font-size:14px}
+.choice small{font-size:12px;opacity:.8}
 .choice input{position:absolute;opacity:0;width:1px;height:1px}
 .choice label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:6px 8px;border:1px solid #7a7b6c;cursor:pointer;font:400 15px/1.3 var(--sans);text-align:center;transition:background .2s,color .2s,border-color .2s}
 .choice label svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;display:none}
@@ -326,7 +324,11 @@ fieldset{border:0;margin-top:26px;min-width:0}
 footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54px + env(safe-area-inset-bottom))}
 .locket{width:92px;height:69px;margin:0 auto 14px;fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .tagline{font:400 clamp(20px,5.6vw,25px)/1.3 var(--sans);letter-spacing:.01em}
-.apology{font-style:italic;color:var(--soft);font-size:clamp(15px,4vw,17px);margin-top:22px}
+.apology{font-style:italic;color:var(--soft);font-size:clamp(15px,4vw,17px);margin-top:28px}
+.tag-sm{margin-top:8px;font:400 14px/1.4 var(--sans);letter-spacing:.04em;color:var(--soft)}
+.rsvp-fab{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:40;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--olive);color:var(--cream);font:400 14px/1 var(--sans);letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 18px -8px rgba(0,0,0,.45);transition:opacity .35s ease,transform .35s ease}
+.rsvp-fab:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.rsvp-fab.away{opacity:0;transform:translateY(-8px);pointer-events:none}
 .fine{margin-top:44px;color:var(--soft)}
 .bgm{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid rgba(34,35,27,.25);background:rgba(253,252,248,.94);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.14)}
 .bgm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
@@ -414,6 +416,8 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
       <p class="inv-names rv"><span data-t="name1"></span> <span data-t="andTh">และ</span> <span data-t="name2"></span></p>
       <div class="ruled rv"><p data-t="venueName"></p><p data-t="dateTh"></p></div>
       <a class="btn-line rv" id="mapBtn" href="#" target="_blank" rel="noopener"><span data-t="mapBtn">ดูแผนที่</span><span class="sr"> (เปิดในแท็บใหม่)</span></a>
+      <p class="apology rv" data-t="footerNote">(ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง)</p>
+      <p class="tag-sm rv" lang="en" data-t="tag">#LPLingerHour</p>
     </div>
     <figure class="inv-photo rv"><div class="slot" data-hint="รูปแนวตั้ง 2:3"><img data-slot="portrait" alt="" loading="lazy"></div></figure>
   </div>
@@ -426,7 +430,7 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
     <div class="bar micro" aria-hidden="true"><span class="num">03</span><span lang="en" data-t="bar3">The day</span></div>
     <h2 class="rv" id="schH" lang="en" data-t="schedTitle">Wedding Day Schedule</h2>
     <p class="sub-th rv" data-t="schedSub">กำหนดการ</p>
-    <ol class="tl" id="tlItems"></ol>
+    <ol class="tl rv" id="tlItems"></ol>
   </div>
 </section>
 
@@ -479,6 +483,14 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
         </div>
       </fieldset>
       <div id="more">
+        <fieldset id="evFs" aria-describedby="evErr"><legend class="legend">มาร่วมงานช่วงไหน</legend>
+          <div class="choice three">
+            <input type="radio" name="event" id="evM" value="morning"><label for="evM">งานเช้า<small>14.00</small></label>
+            <input type="radio" name="event" id="evE" value="evening"><label for="evE">งานเย็น<small>18.00</small></label>
+            <input type="radio" name="event" id="evB" value="both"><label for="evB">ทั้งสองงาน<small>14.00 + 18.00</small></label>
+          </div>
+          <p class="err" id="evErr" hidden>กรุณาเลือกช่วงที่จะมาร่วมงาน</p>
+        </fieldset>
         <div class="f"><span id="gl">จำนวนผู้มาร่วมงาน (รวมตัวคุณ)</span>
           <div class="stepper" role="group" aria-labelledby="gl"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="guests" aria-live="polite">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button></div></div>
         <label class="f"><span>อาหารที่แพ้หรือไม่ทาน (ถ้ามี)</span><input class="fi" type="text" id="diet" name="diet" autocomplete="off"></label>
@@ -503,20 +515,9 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
   </div>
 </section>
 
-<!-- ============ ปิดท้าย ============ -->
-<section class="closing" id="closing" data-section="closing" data-goto="closing" aria-label="Lee and Praew">
-  <div class="slot" data-hint="รูปปิดท้าย · แนวนอน ความกว้าง 1600px ขึ้นไป"><img data-slot="closing" alt="" loading="lazy"></div>
-  <img class="alogo closing-logo" data-v="light" alt="" width="560" height="495">
-</section>
 </main>
 
-<footer data-goto="footer">
-  <svg class="locket" id="locket" viewBox="0 0 64 48" aria-hidden="true"></svg>
-  <p class="tagline" lang="en" data-t="tag">#LPLingerHour</p>
-  <p class="apology" data-t="footerNote">(ขออภัยหากมิได้มาเรียนเชิญด้วยตนเอง)</p>
-  <p class="micro fine" lang="en" aria-hidden="true"><span data-t="nameA">Lee</span> &amp; <span data-t="nameB">Praew</span> · <span data-t="heroDate">22 · 03 · 2027</span></p>
-</footer>
-<div id="ui"></div>
+<div id="ui"><a class="rsvp-fab" id="rsvpFab" href="#reply">ตอบรับคำเชิญ</a></div>
 
 <script>
 /* ข้อมูลทั้งหมดอ่านจาก config.js (แก้ผ่าน admin.html ได้) */
@@ -533,7 +534,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const get = p => p.split('.').reduce((o,k) => (o == null ? o : o[k]), SITE);
 const T = (k, d) => { const v = get('text.' + k); return (v === undefined || v === null || v === '') ? d : v; };
 const svgIcon = (k, cls='') => { const ic = ICONS[k] || ICONS.heart; return ic ? `<svg class="${cls}" viewBox="${ic.vb}" aria-hidden="true" focusable="false">${ic.d}</svg>` : ''; };
-const intro = $('#intro'), mainEl = $('main'), footEl = $('footer'), uiEl = $('#ui');
+const intro = $('#intro'), mainEl = $('main'), footEl = $('footer') || document.createElement('div'), uiEl = $('#ui');
 const iFilm = $('.i-film'), iVid = $('.i-film video'), iPoster = $('.i-film img'), iLogo = $('.i-logo-img'), iSkip = $('.i-skip');
 const reelTrack = $('#reelTrack'), reelEl = $('#reel'), reelBtn = $('#reelBtn');
 let introVideo = '', rsig = '', rw = 0, motionReady = false;
@@ -569,7 +570,7 @@ function render(){
   $('#tlItems').innerHTML = tl.map(it => `<li><span class="t">${esc(it.time||'')}</span><span class="dot" aria-hidden="true"></span><span class="ic">${svgIcon(it.icon)}</span><span class="tx"><span class="th">${esc(it.th||'')}</span>${it.en ? `<span class="en" lang="en">${esc(it.en)}</span>` : ''}</span></li>`).join('');
   const dr = Array.isArray(SITE.dress) ? SITE.dress : [];
   $('#sw').innerHTML = dr.map(d => `<li><i style="--c:${esc(d.color||'#999')}" aria-hidden="true"></i><span lang="en">${esc(d.name||'')}</span></li>`).join('');
-  if (ICONS.locket) { $('#locket').setAttribute('viewBox', ICONS.locket.vb); $('#locket').innerHTML = ICONS.locket.d; }
+  if (ICONS.locket && $('#locket')) { $('#locket').setAttribute('viewBox', ICONS.locket.vb); $('#locket').innerHTML = ICONS.locket.d; }
 
   /* รูป: ช่องไหนไม่มีรูปจะกลายเป็นกรอบสีเขียวพร้อมโลโก้ */
   $$('[data-slot]').forEach(img => {
@@ -580,7 +581,6 @@ function render(){
   const pb = SITE.pageBg || {}, band = $('#schedule');
   band.style.setProperty('--dim', String((pb.dim == null ? 58 : pb.dim) / 100));
   band.classList.toggle('noimg', !pb.src);
-  $('#closing').classList.toggle('noimg', !((SITE.photos || {}).closing || {}).src);
 
   introMedia();
   buildReel();
@@ -774,15 +774,14 @@ function reelTick(t){
 }
 function refreshMotion(){
   fanMeasure(); reelMeasure();
-  if (!SC) { schedSet(1); fanSet(1); mailSet($('#mailScene'), 1); return; }
+  schedSet(1);
+  if (!SC) { fanSet(1); mailSet($('#mailScene'), 1); return; }
   measureScenes(); tick();
 }
 function initMotion(){
-  scene($('#schedule'), 'pin', schedSet);
   scene($('.inv-photo'), 'through', invSet);
   scene($('#sw'), 'through', p => fanSet(clamp01((p - .12) / .36)));
   scene($('.rsvp-scene'), 'pin', p => mailSet($('#mailScene'), clamp01(p / .85)));
-  scene($('#closing'), 'through', closeSet);
   motionReady = true; refreshMotion();
   reelBtn.onclick = () => { rpause = !rpause; $('span', reelBtn).textContent = rpause ? 'เล่นภาพเลื่อน' : 'หยุดภาพเลื่อน';
     $('svg', reelBtn).innerHTML = rpause ? '<path d="M2 1l9 5-9 5z"/>' : '<path d="M2 1h3v10H2zM7 1h3v10H7z"/>'; if (!rpause && !rraf) rraf = requestAnimationFrame(reelTick); };
@@ -813,6 +812,9 @@ const form = $('#form'), more = $('#more'), guests = $('#guests'), thanks = $('#
 let n = 1;
 $('#plus').onclick = () => { n = Math.min(10, n + 1); guests.textContent = n; };
 $('#minus').onclick = () => { n = Math.max(1, n - 1); guests.textContent = n; };
+$$('input[name=event]').forEach(r => r.addEventListener('change', () => { $('#evErr').hidden = true; }));
+/* ปุ่มตอบรับมุมขวาบน: ซ่อนตอนอยู่ที่ฟอร์มแล้ว */
+new IntersectionObserver(es => es.forEach(e => $('#rsvpFab').classList.toggle('away', e.isIntersecting)), { threshold:.15 }).observe($('#reply'));
 $$('input[name=attending]').forEach(r => r.addEventListener('change', () => { more.hidden = form.attending.value === 'no'; }));
 nameIn.addEventListener('input', () => { if (nameIn.value.trim()) { nameErr.hidden = true; nameIn.setAttribute('aria-invalid', 'false'); } });
 form.addEventListener('submit', async e => {
@@ -820,8 +822,11 @@ form.addEventListener('submit', async e => {
   const name = nameIn.value.trim();
   nameErr.hidden = !!name; nameIn.setAttribute('aria-invalid', name ? 'false' : 'true'); $('#sendErr').hidden = true;
   if (!name) { nameIn.focus(); return; }
-  const attending = form.attending.value;
-  const data = { timestamp:new Date().toISOString(), name, attending: attending === 'yes' ? 'ยินดีเข้าร่วม' : 'ไม่สะดวก',
+  const attending = form.attending.value, ev = form.event.value;
+  if (attending === 'yes' && !ev) { $('#evErr').hidden = false; $('#evM').focus(); return; }
+  $('#evErr').hidden = true;
+  const EVT = { morning:'งานเช้า (14.00)', evening:'งานเย็น (18.00)', both:'ทั้งสองงาน' };
+  const data = { timestamp:new Date().toISOString(), name, attending: attending === 'yes' ? 'ยินดีเข้าร่วม' : 'ไม่สะดวก', event: attending === 'yes' ? EVT[ev] : '',
     guests: attending === 'yes' ? n : 0, diet: attending === 'yes' ? $('#diet').value.trim() : '', message: $('#msg').value.trim() };
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
   try {
@@ -831,7 +836,7 @@ form.addEventListener('submit', async e => {
     $('#thanksTitle').textContent = attending === 'yes' ? T('thanksYesTitle', 'แล้วพบกันนะคะ') : T('thanksNoTitle', 'ขอบคุณที่แจ้งให้ทราบค่ะ');
     $('#thanksText').textContent = (attending === 'yes' ? T('thanksYesText', 'ขอบคุณ {name}') : T('thanksNoText', 'ขอบคุณ {name}')).split('{name}').join(name);
     $('#mFrom').textContent = name;
-    $('#mAns').textContent = attending === 'yes' ? `ยินดีเข้าร่วม · ${n} ท่าน` : 'ไม่สะดวกมาร่วมงาน';
+    $('#mAns').textContent = attending === 'yes' ? `${EVT[ev].replace(/ \(.*\)/, '')} · ${n} ท่าน` : 'ไม่สะดวกมาร่วมงาน';
     thanks.hidden = false; sealMail(); $('#thanksTitle').focus({ preventScroll:true });
     const box = $('#reply'); if (lenis) lenis.scrollTo(box, { offset:-70, duration:1 }); else box.scrollIntoView({ block:'start', behavior:reduce ? 'auto' : 'smooth' });
   } catch (err) { $('#sendErr').hidden = false; }
