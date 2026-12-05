@@ -33,6 +33,9 @@ window.SITE = {
     "saveSub": "Grab your best fit and celebrate with us",
     "saveP1": "Together with our families,\nwe would love for you to join us\nin celebrating our wedding.",
     "saveP2": "Come gather, linger a little longer,\nand share in the warmth of our favorite day.",
+    "saveSubTh": "แต่งตัวในลุคที่ชอบที่สุด แล้วมาร่วมฉลองกับเรา",
+    "saveP1Th": "พร้อมด้วยครอบครัวของเรา\nขอเชิญคุณมาร่วมฉลองงานแต่งงานของเรา",
+    "saveP2Th": "มาพบกัน อยู่ด้วยกันให้นานขึ้นอีกนิด\nและร่วมแบ่งปันความอบอุ่นในวันที่เรารักที่สุด",
     "dateEn": "March 22, 2027",
     "saveCta": "ตอบรับคำเชิญ",
 
@@ -43,7 +46,9 @@ window.SITE = {
     "name1": "อาภากร อารีวัฒนา",
     "andTh": "และ",
     "name2": "วรัญญา เกสโร",
-    "venueName": "เดอะ ซิกเนเจอร์ โฮเทล แอร์พอร์ต",
+    "venueEn": "The Signature Hotel Airport Hat Yai",
+    "venueName": "เดอะ ซิกเนเจอร์ โฮเทล แอร์พอร์ต หาดใหญ่",
+    "dateLong": "Monday, March 22, 2027",
     "dateTh": "วันจันทร์ 22 มีนาคม 2570",
     "mapBtn": "ดูแผนที่",
 
@@ -73,9 +78,9 @@ window.SITE = {
   },
 
   "timeline": [
-    { "time": "14.00", "th": "พิธียกน้ำชาและแลกแหวน", "en": "Tea and Vow Ceremony", "icon": "teapot" },
-    { "time": "18.00", "th": "ถ่ายภาพกับบ่าวสาว", "en": "Photo Session", "icon": "camera" },
-    { "time": "19.00", "th": "รับประทานอาหารเย็น", "en": "Dinner", "icon": "coupes" }
+    { "timeEn": "2 PM", "time": "14.00", "en": "Tea and Vow Ceremony", "th": "พิธียกน้ำชาและแลกแหวน", "icon": "teapot" },
+    { "timeEn": "6 PM", "time": "18.00", "en": "Photo Session", "th": "ถ่ายภาพกับบ่าวสาว", "icon": "camera" },
+    { "timeEn": "7 PM", "time": "19.00", "en": "Dinner", "th": "รับประทานอาหารเย็น", "icon": "coupes" }
   ],
 
   "dress": [
@@ -89,12 +94,15 @@ window.SITE = {
   "photos": {
     "poster":   { "src": "photos/intro-start.webp", "focus": "50% 50%" },
     "heroEnd":  { "src": "photos/intro-end.webp", "focus": "50% 50%" },
-    "portrait": { "src": "photos/print1.jpg", "focus": "50% 45%" },
     "detail":   { "src": "", "focus": "50% 50%" },
+    "dressPoster": { "src": "photos/dress-bg.jpg", "focus": "50% 50%" },
     "closing":  { "src": "", "focus": "50% 50%" }
   },
 
-  "pageBg": { "src": "photos/bg.jpg", "dim": 58 },
+  "pageBg": { "src": "photos/schedule-bg.jpg", "dim": 35 },
+  /* วิดีโอพื้นหลังส่วน Dress code (แนวตั้ง ไม่มีเสียง เล่นวนสลับกัน 2 คลิป) */
+  "dressVideo": { "src": "media/dress-1.mp4" },
+  "dressVideo2": { "src": "media/dress-2.mp4" },
   "music": { "src": "" },
 
   /* วิดีโอหน้าแรก: video = แนวตั้ง 9:16 (มือถือ), videoWide = แนวนอน 16:9 (จอคอม ไม่บังคับ)
