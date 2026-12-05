@@ -42,7 +42,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;color-scheme:light}
 body{overflow-x:hidden;overflow-x:clip;background:var(--white);color:var(--ink);font:300 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
-body.locked{overflow:hidden}
+body.locked,html.locked{overflow:hidden}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:clip}
@@ -334,7 +334,38 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
 .bgm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
 .bgm[aria-pressed=true]{background:var(--olive);color:var(--cream);border-color:var(--olive)}
 
+/* ---- วิดีโอหน้าแรก: ค้างเฟรมแรก → เล่น → ค้างเฟรมสุดท้ายเป็นหน้าแรก ---- */
+.film{position:relative;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--film)}
+.film[hidden]{display:none}
+.fm-bg{position:absolute;inset:-8%;width:116%;height:116%;max-width:none;object-fit:cover;filter:blur(30px) saturate(.9) brightness(.8);opacity:0;z-index:0}
+.fm-st{position:absolute;inset:0;z-index:1}
+.fm-st>img,.fm-st>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-aspect-ratio:2/3){.fm-st>img,.fm-st>video{object-fit:contain}.fm-bg{opacity:1}}
+.film.wide .fm-st>video{object-fit:cover}
+.film.wide .fm-bg{opacity:0}
+.fm-vid{z-index:2;opacity:0}
+.fm-end{z-index:3;opacity:0}
+.film.nostart .fm-vid,.film.rolling .fm-vid{opacity:1}
+.film.done .fm-end{opacity:1}
+.film.done.noend .fm-vid{opacity:1}
+.fm-tap{position:absolute;inset:0;z-index:4;display:none;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.film.wait .fm-tap{display:block}
+.fm-tap:focus-visible{outline:2px solid var(--cream);outline-offset:-8px}
+.fm-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:rgba(253,252,248,.9);color:var(--ink);font:400 14px/1 var(--sans);box-shadow:0 4px 18px rgba(0,0,0,.14)}
+.fm-pill .micro{font-size:10px;opacity:.7}
+.fm-hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.film.wait .fm-hint{opacity:1;animation:fmPulse 2.4s ease-in-out .6s infinite}
+@keyframes fmPulse{50%{opacity:.6}}
+.fm-skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:5;border:0;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.film.play .fm-skip{opacity:1;visibility:visible;transition:opacity .4s ease .8s}
+.fm-skip:focus-visible,.fm-down:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.fm-down{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));z-index:5;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:grid;place-items:center;background:rgba(34,35,27,.38);color:var(--cream);opacity:0;visibility:hidden;transition:opacity .6s ease .4s,visibility 0s 1s}
+.fm-down svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.film.done .fm-down{opacity:1;visibility:visible;transition:opacity .6s ease .4s;animation:fmBob 2.2s ease-in-out 1.2s infinite}
+@keyframes fmBob{50%{transform:translateY(5px)}}
+body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){
+  .film.wait .fm-hint,.film.done .fm-down{animation:none}
   .js .rv,.js .write{opacity:1;transform:none;clip-path:none;transition:none}
   .env-wrap,.scroll-hint svg{animation:none}
   #intro,.letter,.flap,.seal{transition:opacity .3s!important}
@@ -389,6 +420,20 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
 </div>
 
 <main>
+<!-- ============ วิดีโอหน้าแรก (ใส่/เปลี่ยนได้ใน admin) ============ -->
+<section class="film" id="film" data-goto="intro" aria-label="หน้าแรก" hidden>
+  <img class="fm-bg" alt="" aria-hidden="true">
+  <div class="fm-st">
+    <img class="fm-start" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    <video class="fm-vid" muted playsinline preload="auto" aria-hidden="true"></video>
+    <img class="fm-end" alt="" decoding="async">
+  </div>
+  <button class="fm-tap" type="button" aria-label="เล่นวิดีโอเปิดการ์ด"></button>
+  <p class="fm-hint" aria-hidden="true"><span class="fm-pill"><span data-t="filmHint">แตะหรือเลื่อนเพื่อเปิด</span><span class="micro" lang="en" data-t="filmHintEn">Tap or scroll</span></span></p>
+  <button class="fm-skip fm-pill" type="button">ข้าม<span class="sr"> วิดีโอ</span></button>
+  <a class="fm-down" href="#save" aria-label="เลื่อนลงไปดูรายละเอียด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
 <!-- ============ 01 Save the Date ============ -->
 <section class="sec white save" id="save" data-section="save" data-goto="save" aria-labelledby="saveH">
   <div class="bar micro" aria-hidden="true"><span class="num">01</span><span lang="en" data-t="bar1">Save the date</span></div>
@@ -593,22 +638,31 @@ function render(){
     if (!btn) {
       btn = Object.assign(document.createElement('button'), { id:'bgmBtn', className:'bgm', type:'button', innerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>' });
       btn.setAttribute('aria-label', 'เพลงประกอบ'); btn.setAttribute('aria-pressed', 'false');
-      btn.onclick = () => window.bgm.paused ? playMusic() : (window.bgm.pause(), btn.setAttribute('aria-pressed', 'false'));
+      btn.onclick = () => { musicArmed = false; musicOff = !window.bgm.paused; musicOff ? (window.bgm.pause(), btn.setAttribute('aria-pressed', 'false')) : playMusic(); };
       uiEl.appendChild(btn);
     }
   } else { if (window.bgm) { window.bgm.pause(); window.bgm = null; } if (btn) btn.remove(); }
   if (motionReady) refreshMotion();
 }
 
-/* วิดีโอเปิดซอง: ภาพนิ่งซองปิด + วิดีโอแนวตั้ง (หรือแนวนอนสำหรับจอคอม) */
+/* วิดีโอหน้าแรก: ถ้ามีวิดีโอ ใช้หน้าวิดีโอแทนซองจดหมาย
+   เฟรมแรก (รูปนิ่ง โหลดเร็ว) → เล่นเมื่อแตะ/เลื่อน หรือครบ 3.5 วิ → ค้างเฟรมสุดท้ายเป็นหน้าแรก */
+const film = $('#film'), fVid = $('.fm-vid'), fStart = $('.fm-start'), fEnd = $('.fm-end'), fBg = $('.fm-bg');
+let filmSrc = '', filmEndSrc = '', filmState = 'off', filmTimer = 0, filmGuard = 0;
 function introMedia(){
-  const v = (SITE.video || {}).src || '', vw = (SITE.videoWide || {}).src || '', po = ((SITE.photos || {}).poster || {}).src || '';
-  const wide = innerWidth > innerHeight * 1.15, src = wide && vw ? vw : v;
-  iFilm.classList.toggle('fit', wide && !vw);
-  if (po) { if (iPoster.getAttribute('src') !== po) iPoster.src = po; iPoster.hidden = false; } else { iPoster.removeAttribute('src'); iPoster.hidden = true; }
-  intro.classList.toggle('poster', !!(po && src));
-  if (src !== introVideo) { introVideo = src; if (src) { iVid.src = src; iVid.load(); } else iVid.removeAttribute('src'); }
+  const P = SITE.photos || {}, v = (SITE.video || {}).src || '', vw = (SITE.videoWide || {}).src || '';
+  const wide = innerWidth > innerHeight * 1.15 && !!vw, src = wide ? vw : v;
+  const st = wide ? '' : ((P.poster || {}).src || ''), en = wide ? '' : ((P.heroEnd || {}).src || '');
+  introVideo = ''; intro.classList.remove('poster');
+  film.hidden = !src; film.classList.toggle('wide', wide);
+  film.classList.toggle('nostart', !st); film.classList.toggle('noend', !en);
+  if (st) { if (fStart.getAttribute('src') !== st) fStart.src = st; fStart.hidden = false; } else { fStart.removeAttribute('src'); fStart.hidden = true; }
+  filmEndSrc = en; fEnd.hidden = !en; if (!en) fEnd.removeAttribute('src'); else if (filmState === 'done' || filmState === 'play') loadEnd();
+  const bg = st || en; if (bg) { if (fBg.getAttribute('src') !== bg) fBg.src = bg; } else fBg.removeAttribute('src');
+  fEnd.alt = `Save the Date · ${T('nameA','Lee')} ${T('and','and')} ${T('nameB','Praew')} · ${T('heroDate','')}`;
+  if (src !== filmSrc) { filmSrc = src; if (src) { fVid.src = src; fVid.load(); } else fVid.removeAttribute('src'); if (previewMode && started) { if (src) { intro.hidden = true; filmReset(); } else { filmState = 'off'; clearTimeout(filmTimer); clearTimeout(filmGuard); } } }
 }
+function loadEnd(){ if (filmEndSrc && fEnd.getAttribute('src') !== filmEndSrc) fEnd.src = filmEndSrc; }
 
 /* แถบฟิล์ม: รูปจาก SITE.gallery (แก้ใน admin) ทำซ้ำ 2 ชุดเพื่อให้วิ่งวนได้ไม่สะดุด */
 function buildReel(){
@@ -622,6 +676,8 @@ function buildReel(){
   requestAnimationFrame(reelMeasure);
 }
 function reelMeasure(){ const n = +reelTrack.dataset.n, k = reelTrack.children; rw = (k[n] && k[0]) ? k[n].offsetLeft - k[0].offsetLeft : 0; }
+let musicOff = false;
+const autoMusic = () => { if (!musicOff) playMusic(); };
 function playMusic(){ const b = $('#bgmBtn'); if (window.bgm) window.bgm.play().then(() => b && b.setAttribute('aria-pressed', 'true')).catch(() => {}); }
 render();
 
@@ -643,7 +699,7 @@ const later = (fn, ms) => introTimers.push(setTimeout(fn, ms));
 function openEnvelope(){
   if (opening) return; opening = true;
   if (introVideo && !reduce) { playIntroVideo(); return; }
-  playMusic();
+  autoMusic();
   if (reduce) { intro.classList.add('leave'); later(introDone, 350); return; }
   /* ยังไม่มีวิดีโอ: ซองเปิด → โลโก้วาดเส้น → เข้าเว็บ */
   intro.classList.remove('poster'); intro.classList.add('open');
@@ -664,7 +720,7 @@ function finishIntro(){
   if (!opening || intro.classList.contains('leave')) return;
   introTimers.forEach(clearTimeout); introTimers = [];
   try { iVid.pause(); } catch(e){}
-  playMusic();
+  autoMusic();
   intro.classList.add('leave');
   later(introDone, 800);
 }
@@ -678,7 +734,72 @@ $('#env').addEventListener('click', openEnvelope);
 $('.i-tap').addEventListener('click', openEnvelope);
 iSkip.addEventListener('click', finishIntro);
 addEventListener('keydown', e => { if (e.key === 'Escape' && opening) finishIntro(); });
-if (previewMode || params.has('skip')) { intro.hidden = true; document.body.classList.remove('locked'); start(); }
+
+/* ---------------- วิดีโอหน้าแรก ---------------- */
+const lockPage = on => {
+  document.documentElement.classList.toggle('locked', on); document.body.classList.toggle('locked', on); document.body.classList.toggle('film-lock', on);
+  $$('main > :not(#film)').forEach(s => { s.inert = on; }); footEl.inert = on;
+};
+function filmWait(){
+  filmState = 'wait'; film.className = film.className.replace(/\b(play|rolling|done)\b/g, '').trim(); film.classList.add('wait');
+  clearTimeout(filmTimer); clearTimeout(filmGuard);
+  try { fVid.pause(); fVid.currentTime = 0; } catch(e){}
+  /* ครบ 3.5 วิแล้วเล่นเอง — ถ้าเน็ตช้าและวิดีโอยังโหลดไม่พอ รอให้พอก่อน (ไม่เกินอีก 6 วิ) จะได้ไม่กระตุก */
+  filmTimer = setTimeout(() => {
+    if (fVid.readyState >= 4) return filmPlay(true);
+    const go = () => { fVid.removeEventListener('canplaythrough', go); clearTimeout(filmTimer); filmPlay(true); };
+    fVid.addEventListener('canplaythrough', go); filmTimer = setTimeout(go, 6000);
+  }, 3500);
+}
+function filmPlay(auto){
+  if (filmState !== 'wait') return;
+  filmState = 'play'; clearTimeout(filmTimer);
+  film.classList.remove('wait'); film.classList.add('play'); loadEnd();
+  fVid.muted = true;
+  /* เล่นเองไม่ได้ (เช่น iPhone โหมดประหยัดแบต): กลับไปรอให้แขกแตะ / แตะแล้วยังไม่ได้: ไปเฟรมสุดท้ายเลย */
+  const p = fVid.play(); if (p && p.catch) p.catch(() => { if (auto === true && filmState === 'play') { clearTimeout(filmGuard); filmState = 'wait'; film.classList.remove('play'); film.classList.add('wait'); } else filmDone(); });
+  /* เน็ตช้ามากจนเล่นไม่ได้ภายใน 10 วิ: ข้ามไปเฟรมสุดท้ายเลย */
+  filmGuard = setTimeout(() => { if (filmState === 'play' && fVid.currentTime < .05) filmDone(); }, 10000);
+}
+function filmDone(){
+  if (filmState === 'done') return;
+  const fromSkip = document.activeElement === $('.fm-skip');
+  filmState = 'done'; clearTimeout(filmTimer); clearTimeout(filmGuard); loadEnd();
+  film.classList.remove('wait', 'play'); film.classList.add('done');
+  if (filmEndSrc) try { fVid.pause(); } catch(e){}
+  if (!previewMode) { lockPage(false); start(); if (fromSkip) $('.fm-down').focus({ preventScroll:true }); }
+  autoMusic();
+}
+function filmReset(){ film.classList.remove('rolling'); filmWait(); scrollTo(0, 0); }
+fVid.addEventListener('playing', () => { if (filmState === 'play') film.classList.add('rolling'); });
+fVid.addEventListener('ended', filmDone);
+fVid.addEventListener('error', () => { if (filmState === 'play') filmDone(); });
+$('.fm-tap').addEventListener('click', () => filmPlay());
+$('.fm-skip').addEventListener('click', filmDone);
+/* เลื่อนจอ/ปัดขึ้น/กดลูกศรลง ระหว่างค้างเฟรมแรก = เริ่มเล่น (หน้ายังไม่เลื่อนจนวิดีโอจบ) */
+let touchY = null;
+const filmLocked = () => document.body.classList.contains('film-lock');
+addEventListener('wheel', e => { if (!filmLocked()) return; e.preventDefault(); if (e.deltaY > 4) filmPlay(); }, { passive:false });
+addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive:true });
+addEventListener('touchmove', e => { if (!filmLocked()) return; if (!e.target.closest('#ui')) e.preventDefault(); if (touchY != null && touchY - e.touches[0].clientY > 12) filmPlay(); }, { passive:false });
+addEventListener('keydown', e => { if (filmLocked() && ['ArrowDown','PageDown',' ','End'].includes(e.key) && !e.target.closest('button,a,input,textarea,select')) { e.preventDefault(); filmPlay(); } });
+
+/* เพลง: เบราว์เซอร์ยอมให้เล่นเสียงได้หลังแขกแตะหรือกดปุ่มครั้งแรกเท่านั้น */
+let musicArmed = true;
+const armMusic = e => {
+  if (!musicArmed || (e.target.closest && e.target.closest('#bgmBtn'))) return;
+  if (e.type === 'keydown' && !['Enter',' ','ArrowDown','PageDown'].includes(e.key)) return;
+  musicArmed = false; autoMusic();
+};
+['pointerdown','keydown','touchend'].forEach(t => addEventListener(t, armMusic, { capture:true }));
+
+if (filmSrc) {
+  intro.hidden = true;
+  if (params.has('skip') || reduce) { filmState = 'wait'; filmDone(); if (reduce) fEnd.hidden = !filmEndSrc; }
+  else if (previewMode) { document.body.classList.remove('locked'); start(); filmWait(); }
+  else { lockPage(true); filmWait(); }
+}
+else if (previewMode || params.has('skip')) { intro.hidden = true; document.body.classList.remove('locked'); start(); }
 else setInert(true);
 
 /* ---------------- ค่อยๆ ปรากฏเมื่อเลื่อนถึง ---------------- */
@@ -850,6 +971,7 @@ if (previewMode) {
     const d = e.data || {};
     if (d.type === 'site') { SITE = d.site; render(); }
     if (d.type === 'goto') {
+      if (d.id === 'intro' && filmSrc) { intro.hidden = true; filmReset(); return; }
       if (d.id === 'intro') { introTimers.forEach(clearTimeout); introTimers = []; try { iVid.pause(); } catch(e){} intro.classList.remove('open', 'leave', 'logo', 'playing'); opening = false; introMedia(); intro.hidden = false; return; }
       intro.hidden = true;
       const el = $(`[data-goto="${d.id}"]`);

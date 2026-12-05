@@ -19,6 +19,8 @@ window.SITE = {
     "introHint": "แตะซองเพื่อเปิด",
     "introHintEn": "Tap to open",
     "toPrefix": "ถึง",
+    "filmHint": "แตะหรือเลื่อนเพื่อเปิด",
+    "filmHintEn": "Tap or scroll",
 
     "nameA": "Lee",
     "and": "and",
@@ -85,7 +87,8 @@ window.SITE = {
   ],
 
   "photos": {
-    "poster":   { "src": "", "focus": "50% 50%" },
+    "poster":   { "src": "photos/intro-start.webp", "focus": "50% 50%" },
+    "heroEnd":  { "src": "photos/intro-end.webp", "focus": "50% 50%" },
     "portrait": { "src": "photos/print1.jpg", "focus": "50% 45%" },
     "detail":   { "src": "", "focus": "50% 50%" },
     "closing":  { "src": "", "focus": "50% 50%" }
@@ -94,9 +97,10 @@ window.SITE = {
   "pageBg": { "src": "photos/bg.jpg", "dim": 58 },
   "music": { "src": "" },
 
-  /* วิดีโอเปิดซอง: video = แนวตั้ง 9:16 (มือถือ), videoWide = แนวนอน 16:9 (จอคอม ไม่บังคับ)
-     ภาพนิ่งซองปิดใส่ที่ photos.poster  ถ้ายังไม่มีวิดีโอ เว็บจะใช้ซองที่วาดไว้ + โลโก้แทน */
-  "video": { "src": "" },
+  /* วิดีโอหน้าแรก: video = แนวตั้ง 9:16 (มือถือ), videoWide = แนวนอน 16:9 (จอคอม ไม่บังคับ)
+     photos.poster = เฟรมแรก (ค้างไว้ก่อนเล่น), photos.heroEnd = เฟรมสุดท้าย (ค้างเป็นหน้าแรก)
+     ถ้าไม่มีวิดีโอ เว็บจะใช้ซองที่วาดไว้ + โลโก้แทน */
+  "video": { "src": "media/intro.mp4" },
   "videoWide": { "src": "" },
 
   /* รูปในแถบฟิล์มที่วิ่งวน (05) */

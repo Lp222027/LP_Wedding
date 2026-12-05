@@ -114,7 +114,7 @@ details.g>summary .off{font-size:.72rem;color:var(--warn);border:1px solid rgba(
 
 <header class="top">
   <b>Lee and Praew</b><span class="sub">หน้าแก้ไขเว็บงานแต่ง</span><span class="sp"></span>
-  <a class="btn" id="btnSite" href="index.html" target="_blank" rel="noopener">ดูตั้งแต่ซอง</a>
+  <a class="btn" id="btnSite" href="index.html" target="_blank" rel="noopener">ดูตั้งแต่หน้าแรก</a>
   <button class="btn" id="btnDl" type="button" title="ดาวน์โหลด config.js และไฟล์รูป/เพลงที่เปลี่ยน">ดาวน์โหลดไฟล์</button>
   <button class="btn pri" id="btnPub" type="button">เผยแพร่ขึ้นเว็บ</button>
 </header>
@@ -185,10 +185,11 @@ const GROUPS = [
     { k:'mapUrl', label:'ลิงก์แผนที่ Google Maps' },
     { k:'scriptUrl', label:'ลิงก์รับคำตอบ RSVP (Google Apps Script ที่ลงท้ายด้วย /exec)' },
     { k:'siteUrl', label:'ที่อยู่เว็บจริง (ใช้สร้างลิงก์เชิญเฉพาะคน)' } ]},
-  { title:'ซองจดหมาย (หน้าแรกสุด)', goto:'intro', custom:'guestLink', items:[
+  { title:'หน้าแรก (วิดีโอ / ซองจดหมาย)', goto:'intro', custom:'guestLink', items:[
+    T('filmHint','คำบอกบนวิดีโอก่อนเล่น (ไทย)'), T('filmHintEn','คำบอกบนวิดีโอก่อนเล่น (อังกฤษ)'),
     T('introEyebrow','ข้อความเล็กด้านบน'), T('nameA','ชื่อคนที่ 1 (อังกฤษ ใช้ทั้งเว็บ)'), T('and','คำเชื่อมตัวเล็ก (and)'), T('nameB','ชื่อคนที่ 2 (อังกฤษ ใช้ทั้งเว็บ)'),
     T('introHint','คำบอกใต้ซอง (ไทย)'), T('introHintEn','คำบอกใต้ซอง (อังกฤษ)'), T('toPrefix','คำนำหน้าชื่อแขก (เช่น ถึง)'), T('heroDate','วันที่แบบตัวเลข (บนซอง/ท้ายหน้า)') ],
-    note:'วิดีโอเปิดซอง (ซองเปิด → คลิป → โลโก้) และภาพนิ่งซองปิด ใส่ได้ในหมวด "วิดีโอเปิดซองและเพลง" กับ "รูปภาพ" ด้านล่าง ถ้ายังไม่ใส่ เว็บจะใช้ซองที่วาดไว้ + โลโก้แทน' },
+    note:'ถ้ามีวิดีโอหน้าแรก: เว็บค้างเฟรมแรกไว้ เล่นเมื่อแขกแตะหรือเลื่อน (หรือเล่นเองหลัง 3.5 วินาที) แล้วค้างเฟรมสุดท้ายเป็นหน้าแรก ใส่/เปลี่ยนวิดีโอได้ในหมวด "วิดีโอหน้าแรกและเพลง" ถ้าไม่มีวิดีโอ เว็บจะใช้ซองจดหมายที่วาดไว้ (ใช้ข้อความชุดล่าง) แทน' },
   { n:'01', title:'Save the Date', goto:'save', toggle:'save', items:[
     T('bar1','ป้ายเล็กมุมขวา'), T('saveTitle','หัวข้อตัวเขียน'), T('saveSub','บรรทัดตัวพิมพ์ใหญ่ใต้หัวข้อ'),
     T('saveP1','ย่อหน้าที่ 1 (ขึ้นบรรทัดใหม่ได้)',1), T('saveP2','ย่อหน้าที่ 2',1), T('dateEn','วันที่ภาษาอังกฤษ'), T('saveCta','ลิงก์ไปที่ฟอร์มตอบรับ') ]},
@@ -208,11 +209,12 @@ const GROUPS = [
     T('thanksScript','ข้อความตัวเขียนหลังส่ง'), T('thanksYesTitle','หัวข้อเมื่อตอบ "ยินดีเข้าร่วม"'), T('thanksYesText','ข้อความเมื่อ "ยินดีเข้าร่วม" ({name} = ชื่อแขก)',1),
     T('thanksNoTitle','หัวข้อเมื่อตอบ "ไม่สะดวก"'), T('thanksNoText','ข้อความเมื่อ "ไม่สะดวก"',1) ]},
   { title:'รูปภาพ', goto:'invite', custom:'photos' },
-  { title:'วิดีโอเปิดซองและเพลง', goto:'intro', custom:'media' },
+  { title:'วิดีโอหน้าแรกและเพลง', goto:'intro', custom:'media' },
   { title:'สีของเว็บ', goto:'save', custom:'theme' }
 ];
 const PHOTO_SLOTS = [
-  { k:'poster', name:'ภาพนิ่งซองปิด (ก่อนแตะเปิด)', hint:'แนวตั้ง 9:16 ใช้เฟรมแรกของวิดีโอเปิดซอง (ใช้คู่กับวิดีโอเท่านั้น)', goto:'intro', max:1600 },
+  { k:'poster', name:'วิดีโอหน้าแรก: เฟรมแรก', hint:'แนวตั้ง 9:16 ค้างไว้ก่อนวิดีโอเล่น (ระบบดึงจากวิดีโอให้อัตโนมัติตอนเลือกวิดีโอ)', goto:'intro', max:1600 },
+  { k:'heroEnd', name:'วิดีโอหน้าแรก: เฟรมสุดท้าย', hint:'แนวตั้ง 9:16 ค้างเป็นหน้าแรกหลังวิดีโอจบ (ระบบดึงจากวิดีโอให้อัตโนมัติ)', goto:'intro', max:1600 },
   { k:'portrait', name:'การ์ดเชิญ (ข้างข้อความ)', hint:'แนวตั้ง 2:3', goto:'invite', max:1400 },
   { k:'pageBg', name:'พื้นหลังกำหนดการ', hint:'รูปวิวหรือต้นไม้ แนวตั้ง จะถูกทำให้มืดลง', goto:'schedule', max:1600 },
   { k:'detail', name:'Dress code (รูปเล็ก)', hint:'แนวตั้ง 4:5', goto:'dress', max:1000 }
@@ -277,8 +279,17 @@ async function shrink(file, max=1600, q=.84){
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   return new Promise(r => c.toBlob(r, 'image/jpeg', q));
 }
+let photosBox = null;
+/* ดึงเฟรมแรกและเฟรมสุดท้ายจากวิดีโอที่เลือก เพื่อให้หน้าแรกแสดงได้ทันทีก่อนวิดีโอโหลด */
+async function grabFrames(file){
+  const v = Object.assign(document.createElement('video'), { muted:true, playsInline:true, preload:'auto', src:URL.createObjectURL(file) });
+  await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = no; setTimeout(no, 15000); });
+  const shot = t => new Promise((ok, no) => { v.onseeked = () => { const sc = Math.min(1, 1600 / Math.max(v.videoWidth, v.videoHeight)); const c = Object.assign(document.createElement('canvas'), { width:Math.round(v.videoWidth * sc), height:Math.round(v.videoHeight * sc) }); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => b ? ok(b) : no(), 'image/jpeg', .86); }; v.currentTime = t; });
+  const a = await shot(.01), b = await shot(Math.max(0, v.duration - .06));
+  URL.revokeObjectURL(v.src); return [a, b];
+}
 function photosUI(box){
-  box.replaceChildren();
+  photosBox = box; box.replaceChildren();
   box.append(el('p', { className:'note', textContent:'กด "เลือกรูป" ได้เลย ระบบย่อขนาดให้อัตโนมัติ ช่องที่ยังไม่มีรูปจะแสดงเป็นกรอบสีเขียวพร้อมโลโก้ (ในหน้าตัวอย่างมีเส้นประบอกตำแหน่ง) ใช้แถบเลื่อนเลือกว่าให้เห็นส่วนไหนของรูป' }));
   PHOTO_SLOTS.forEach(sl => {
     const p = slotObj(sl.k), has = !!p.src;
@@ -324,15 +335,17 @@ function mediaUI(box){
     const show = () => { const cur = S[key].src; const b = blobs[key];
       if (b) { const mb = b.size / 1048576; st.textContent = `${b.name} · ${mb.toFixed(1)} MB` + (mb > limitMB ? ` — ใหญ่เกิน ${limitMB} MB แขกที่ใช้เน็ตมือถือจะโหลดช้า` : ' — ขนาดโอเค'); st.className = 'st ' + (mb > limitMB ? 'warn' : 'ok'); }
       else if (cur) { st.textContent = 'ใช้ไฟล์เดิม: ' + cur.split('?')[0]; st.className = 'st ok'; } else { st.textContent = 'ยังไม่ได้ใส่'; st.className = 'st'; } };
-    file.onchange = () => { const f = file.files[0]; if (!f) return; blobs[key] = f; S[key].src = URL.createObjectURL(f); show(); push(); };
+    file.onchange = async () => { const f = file.files[0]; if (!f) return; blobs[key] = f; S[key].src = URL.createObjectURL(f); show(); push();
+      if (key === 'video') { try { const [a, b] = await grabFrames(f); [['poster', a], ['heroEnd', b]].forEach(([k, bl]) => { blobs.photos[k] = bl; Object.assign(slotObj(k), { src:URL.createObjectURL(bl), focus:'50% 50%' }); }); if (photosBox) photosUI(photosBox); push(); st.textContent += ' · ดึงเฟรมแรกและเฟรมสุดท้ายให้แล้ว (ดูได้ในหมวดรูปภาพ)'; } catch(e){ st.textContent += ' · ดึงเฟรมจากวิดีโอไม่ได้ ให้ใส่รูปเฟรมแรก/สุดท้ายเองในหมวดรูปภาพ'; } }
+    };
     const clear = el('button', { className:'btn sm', type:'button', textContent:'เอาออก', onclick:() => { blobs[key] = null; S[key].src = ''; show(); push(); } });
     show();
     return el('div', { className:'fld' }, [el('span', { className:'lbl', textContent:label }), el('div', { style:'display:flex;gap:8px' }, [el('button', { className:'btn sm', type:'button', textContent:'เลือกไฟล์', onclick:() => file.click() }), file, clear]), st, el('p', { className:'note', textContent:hint })]);
   };
   box.append(
-    mk('video', 'วิดีโอเปิดซอง แนวตั้ง 9:16 (mp4)', 'video/mp4,video/webm', 6, 'เล่นเมื่อแขกแตะซอง: ซองเปิด → คลิป → โลโก้ แล้วเข้าหน้า Save the Date มีปุ่มข้าม แนะนำยาวราว 10 วินาที 720p ไม่เกิน 4–6 MB'),
-    mk('videoWide', 'วิดีโอแนวนอน 16:9 สำหรับจอคอม (ไม่บังคับ)', 'video/mp4,video/webm', 8, 'ถ้าไม่ใส่ จอคอมจะแสดงวิดีโอแนวตั้งไว้กลางจอบนพื้นสีเขียวมะกอก'),
-    mk('music', 'เพลงประกอบ (mp3 / m4a)', 'audio/*', 4, 'เพลงเริ่มเล่นเมื่อแขกแตะเปิดซอง (ถ้ามีวิดีโอ เพลงจะเริ่มหลังวิดีโอจบ) มีปุ่มเปิด/ปิดเพลงมุมขวาล่าง ใช้เพลงที่คุณมีสิทธิ์ใช้ ความยาวไม่เกิน 3–4 นาที')
+    mk('video', 'วิดีโอหน้าแรก แนวตั้ง 9:16 (mp4)', 'video/mp4,video/webm', 4, 'ค้างเฟรมแรก → เล่นเมื่อแขกแตะ/เลื่อน หรือเล่นเองหลัง 3.5 วินาที → ค้างเฟรมสุดท้ายเป็นหน้าแรก มีปุ่มข้าม วิดีโอเล่นแบบไม่มีเสียง (ใช้เพลงด้านล่างแทน) แนะนำ mp4 H.264 1080×1920 ไม่เกิน 3–4 MB จะโหลดเร็วในมือถือ'),
+    mk('videoWide', 'วิดีโอแนวนอน 16:9 สำหรับจอคอม (ไม่บังคับ)', 'video/mp4,video/webm', 6, 'ถ้าไม่ใส่ จอคอมจะแสดงวิดีโอแนวตั้งไว้กลางจอ บนพื้นหลังเบลอจากภาพเดียวกัน'),
+    mk('music', 'เพลงประกอบ (mp3 / m4a)', 'audio/*', 4, 'เพลงเริ่มเล่นทันทีที่แขกแตะหรือปัดจอครั้งแรก (เบราว์เซอร์ไม่ยอมให้เปิดเสียงเองก่อนแขกแตะ) และเล่นวนต่อไปทั้งหน้า มีปุ่มเปิด/ปิดเพลงมุมขวาล่าง ใช้เพลงที่คุณมีสิทธิ์ใช้ ไฟล์ไม่เกิน 3–4 MB')
   );
 }
 
