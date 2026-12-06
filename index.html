@@ -221,9 +221,9 @@ body:not(.pv) .dress .slot.empty{display:none}
 .dress-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;transform:scale(1.04)}
 .dress-bg video.cur{opacity:1}
 .dress-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(52,51,30,.72),rgba(52,51,30,.58) 45%,rgba(52,51,30,.74));pointer-events:none}
-.dress .eyebrow{font:italic 400 clamp(44px,12vw,72px)/1.1 var(--ital)}
 .dress .slot{width:min(46vw,196px);aspect-ratio:4/5;margin:22px auto 0;background-color:rgba(0,0,0,.12)}
-.dress h2{font:400 clamp(24px,6.6vw,34px)/1.25 var(--serif);letter-spacing:.16em;text-transform:uppercase;margin-top:32px}
+.dress h2{font:italic 500 clamp(46px,12.6vw,88px)/1.06 var(--ital);margin:0}
+.dress .sub-th{margin-top:10px}
 /* motion: การ์ดสีซ้อนเป็นปึก แล้วกางออกเป็นพัดตามการเลื่อน */
 .sw{--cw:70px;--ch:136px;position:relative;height:calc(var(--ch) + 34px);max-width:640px;margin:40px auto 0}
 .sw li{position:absolute;left:50%;bottom:0;width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);display:flex;flex-direction:column;padding:0 5px 5px;background:#f6f2e6;color:var(--ink);transform-origin:50% 240%;box-shadow:0 12px 26px -14px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.18);will-change:transform}
@@ -423,14 +423,11 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
 .js .mo-letter .postmark{opacity:0;transform:rotate(-8deg) scale(1.6)}
 .js .mo-letter.in .postmark{opacity:.8;transform:rotate(-8deg) scale(1);transition:opacity .2s ease .9s,transform .45s cubic-bezier(.34,1.56,.64,1) .9s}
 /* Dress code: ชื่อสีค่อยๆ ขยาย */
-.js .dress h2.rv{letter-spacing:.42em}
-.js .dress h2.rv.in{letter-spacing:.16em;transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),letter-spacing 1.6s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){
   .js .mo-ruled::before,.js .mo-ruled::after,.js .mo-tl .dot::before,.js .mo-tl .dot::after{transform:none;transition:none}
   .js .mo-ruled>p,.js .mo-tl li>*,.js .mo-reel,.js .mo-letter,.js .mo-letter .postmark{opacity:1;transform:none;transition:none}
   .js .mo-reel{transform:rotate(-2.5deg)}
   .js .mo-letter .postmark{opacity:.8;transform:rotate(-8deg)}
-  .js .dress h2.rv{letter-spacing:.16em}
 }
 /* ---- วิดีโอหน้าแรก: ค้างเฟรมแรก → เล่น → ค้างเฟรมสุดท้ายเป็นหน้าแรก ---- */
 .hf{position:relative;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--film)}
@@ -448,6 +445,9 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
 .hf.done.noend .fm-vid{opacity:1}
 .fm-tap{position:absolute;inset:0;z-index:4;display:none;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hf.wait .fm-tap{display:block}
+.fm-tapmsg{display:none}
+.hf.needtap .fm-pill>:not(.fm-tapmsg){display:none}
+.hf.needtap .fm-pill>.fm-tapmsg{display:inline}
 .fm-tap:focus-visible{outline:2px solid var(--cream);outline-offset:-8px}
 .fm-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:rgba(253,252,248,.9);color:var(--ink);font:400 14px/1 var(--sans);box-shadow:0 4px 18px rgba(0,0,0,.14)}
 .fm-pill .micro{font-size:10px;opacity:.7}
@@ -526,7 +526,7 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
     <img class="fm-end" alt="" decoding="async">
   </div>
   <button class="fm-tap" type="button" aria-label="เล่นวิดีโอเปิดการ์ด"></button>
-  <p class="fm-hint" aria-hidden="true"><span class="fm-pill"><span data-t="filmHint">แตะหรือเลื่อนเพื่อเปิด</span><span class="micro" lang="en" data-t="filmHintEn">Tap or scroll</span></span></p>
+  <p class="fm-hint" aria-hidden="true"><span class="fm-pill"><span data-t="filmHint">แตะหรือเลื่อนเพื่อเปิด</span><span class="micro" lang="en" data-t="filmHintEn">Tap or scroll</span><span class="fm-tapmsg">แตะเพื่อเล่นวิดีโอ</span><span class="micro fm-tapmsg" lang="en">Tap to play</span></span></p>
   <button class="fm-skip fm-pill" type="button">ข้าม<span class="sr"> วิดีโอ</span></button>
   <a class="fm-down" href="#save" aria-label="เลื่อนลงไปดูรายละเอียด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
@@ -562,10 +562,9 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
 <!-- ============ 04 Dress code ============ -->
 <section class="sec moss dk dress" id="dress" data-section="dress" data-goto="dress" aria-labelledby="drH">
   <div class="dress-bg" aria-hidden="true"><video muted playsinline preload="none" disablepictureinpicture></video><video muted playsinline preload="none" disablepictureinpicture></video></div>
-  <p class="eyebrow wr" lang="en"><span class="write" data-t="dressEyebrow">what to wear</span></p>
-  <div class="slot rv" data-hint="รูปเล็ก แนวตั้ง 4:5"><img data-slot="detail" alt="" loading="lazy"></div>
-  <h2 class="rv" id="drH" lang="en" data-t="dressTitle">Dress Code</h2>
+  <h2 class="wr" id="drH" lang="en"><span class="write" data-t="dressTitle">Dress Code</span></h2>
   <p class="sub-th rv" data-t="dressSub">โทนสีที่แนะนำ</p>
+  <div class="slot rv" data-hint="รูปเล็ก แนวตั้ง 4:5"><img data-slot="detail" alt="" loading="lazy"></div>
   <ul class="sw rv" id="sw"></ul>
 </section>
 
@@ -615,7 +614,7 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
             <div class="stepper" role="group" aria-labelledby="gl"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="guests" aria-live="polite">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button></div></div>
         </div>
         <label class="f"><span>คำอวยพรถึงบ่าวสาว (ถ้ามี)</span><textarea class="fi lined" id="msg" name="message" rows="3"></textarea></label>
-        <label class="f sign"><span>ลงชื่อ (ชื่อ–นามสกุล)</span><input class="fi" type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameErr" aria-invalid="false"></label>
+        <label class="f sign"><span>ลงชื่อ</span><input class="fi" type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameErr" aria-invalid="false"></label>
         <p class="err" id="nameErr" hidden>กรุณาลงชื่อ เพื่อให้เรารู้ว่าเป็นคำตอบของใคร</p>
         <p class="err" id="sendErr" hidden>ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วกดส่งอีกครั้ง</p>
         <button class="send-btn" id="send" type="submit">ลงชื่อและส่งคำตอบ</button>
@@ -684,18 +683,28 @@ function dressPlay(){
   const v = dVids[dCur];
   dLoad(v, dIdx);
   if (reduce) { v.preload = 'metadata'; v.addEventListener('loadeddata', () => v.classList.add('cur'), { once:true }); return; }
-  const p = v.play(); if (p && p.catch) p.catch(() => {});
+  const p = v.play(); if (p && p.catch) p.catch(armDress);
   if (dList.length > 1) dLoad(dVids[1 - dCur], dIdx + 1);
 }
+/* iPhone โหมดประหยัดแบต/ประหยัดเน็ต ไม่ยอมเล่นวิดีโอเอง: รอแขกแตะจอครั้งแรกแล้วค่อยเล่น (และปลดล็อกตัวเล่นตัวที่สองไว้ด้วย) */
+let dArmed = false;
+function armDress(){
+  if (dArmed) return; dArmed = true;
+  const go = () => {
+    ['touchend', 'click'].forEach(t => removeEventListener(t, go, true)); dArmed = false;
+    const o = dVids[1 - dCur]; if (o.src) { const q = o.play(); if (q && q.then) q.then(() => { if (o !== dVids[dCur]) o.pause(); }).catch(() => {}); }
+    if (dSeen) dressPlay();
+  };
+  ['touchend', 'click'].forEach(t => addEventListener(t, go, { capture:true, passive:true }));
+}
 dVids.forEach((v, n) => {
-  v.addEventListener('playing', () => { if (n === dCur) v.classList.add('cur'); });
+  v.addEventListener('playing', () => { if (n === dCur) { v.classList.add('cur'); dVids[1 - n].classList.remove('cur'); } });
   v.addEventListener('ended', () => {
     if (n !== dCur || dList.length < 2) return;
     const nx = dVids[1 - dCur];
     dIdx = (dIdx + 1) % dList.length; dCur = 1 - dCur;
     dLoad(nx, dIdx); try { nx.currentTime = 0; } catch (e) {}
-    const p = nx.play(); if (p && p.catch) p.catch(() => {});
-    nx.classList.add('cur'); v.classList.remove('cur');
+    const p = nx.play(); if (p && p.catch) p.catch(armDress);
     setTimeout(() => { if (dCur !== n) dLoad(v, dIdx + 1); }, 900);
   });
 });
@@ -877,7 +886,7 @@ function filmPlay(auto){
   film.classList.remove('wait'); film.classList.add('play'); loadEnd();
   fVid.muted = true;
   /* เล่นเองไม่ได้ (เช่น iPhone โหมดประหยัดแบต): กลับไปรอให้แขกแตะ / แตะแล้วยังไม่ได้: ไปเฟรมสุดท้ายเลย */
-  const p = fVid.play(); if (p && p.catch) p.catch(() => { if (auto === true && filmState === 'play') { clearTimeout(filmGuard); filmState = 'wait'; film.classList.remove('play'); film.classList.add('wait'); } else filmDone(); });
+  const p = fVid.play(); if (p && p.catch) p.catch(() => { if (auto !== 'tap' && filmState === 'play') { clearTimeout(filmGuard); filmState = 'wait'; film.classList.remove('play'); film.classList.add('wait', 'needtap'); } else filmDone(); });
   /* เน็ตช้ามากจนเล่นไม่ได้ภายใน 10 วิ: ข้ามไปเฟรมสุดท้ายเลย */
   filmGuard = setTimeout(() => { if (filmState === 'play' && fVid.currentTime < .05) filmDone(); }, 10000);
 }
@@ -894,7 +903,7 @@ function filmReset(){ film.classList.remove('rolling'); filmWait(); scrollTo(0, 
 fVid.addEventListener('playing', () => { if (filmState === 'play') film.classList.add('rolling'); });
 fVid.addEventListener('ended', filmDone);
 fVid.addEventListener('error', () => { if (filmState === 'play') filmDone(); });
-$('.fm-tap').addEventListener('click', () => filmPlay());
+$('.fm-tap').addEventListener('click', () => filmPlay('tap'));
 $('.fm-skip').addEventListener('click', filmDone);
 /* เลื่อนจอ/ปัดขึ้น/กดลูกศรลง ระหว่างค้างเฟรมแรก = เริ่มเล่น (หน้ายังไม่เลื่อนจนวิดีโอจบ) */
 let touchY = null;

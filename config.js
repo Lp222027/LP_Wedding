@@ -53,7 +53,7 @@ window.SITE = {
     "mapBtn": "ดูแผนที่",
 
     "bar3": "The day",
-    "schedTitle": "Wedding Day Schedule",
+    "schedTitle": "Wedding Day\nSchedule",
     "schedSub": "กำหนดการ",
 
     "bar4": "Dress code",
@@ -111,7 +111,7 @@ window.SITE = {
   "dressVideo2": { "src": "media/dress-2.mp4" },
   "dressVideo3": { "src": "media/dress-3.mp4" },
   "dressVideo4": { "src": "media/dress-4.mp4" },
-  "music": { "src": "" },
+  "music": { "src": "media/music.mp3" },
 
   /* วิดีโอหน้าแรก: video = แนวตั้ง 9:16 (มือถือ), videoWide = แนวนอน 16:9 (จอคอม ไม่บังคับ)
      photos.poster = เฟรมแรก (ค้างไว้ก่อนเล่น), photos.heroEnd = เฟรมสุดท้าย (ค้างเป็นหน้าแรก)
