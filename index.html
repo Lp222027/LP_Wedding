@@ -40,7 +40,7 @@
   --grain:url(assets/grain.png);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;color-scheme:light}
+html{touch-action:manipulation;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;color-scheme:light}
 body{overflow-x:hidden;overflow-x:clip;background:var(--white);color:var(--ink);font:300 16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
 body.locked,html.locked{overflow:hidden}
 html.lenis,html.lenis body{height:auto}
@@ -806,6 +806,14 @@ function buildReel(){
 }
 function reelMeasure(){ const n = +reelTrack.dataset.n, k = reelTrack.children; rw = (k[n] && k[0]) ? k[n].offsetLeft - k[0].offsetLeft : 0; }
 let musicOff = false;
+/* ออกจากแอป/สลับแท็บ: หยุดเพลง พอกลับมาค่อยเล่นต่อ (ถ้าแขกไม่ได้กดปิดเอง) */
+let bgmResume = false;
+const bgmPause = () => { if (window.bgm && !window.bgm.paused) { bgmResume = true; window.bgm.pause(); } };
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) bgmPause();
+  else if (bgmResume) { bgmResume = false; if (!musicOff) playMusic(); }
+});
+addEventListener('pagehide', bgmPause);
 const autoMusic = () => { if (!musicOff) playMusic(); };
 function playMusic(){ const b = $('#bgmBtn'); if (window.bgm) window.bgm.play().then(() => b && b.setAttribute('aria-pressed', 'true')).catch(() => {}); }
 render();
@@ -1146,7 +1154,16 @@ function keepInView(el){
 }
 form.addEventListener('focusin', () => preloadCard(), { once:true });
 form.addEventListener('focusin', e => { const el = e.target.closest('input[type=text],textarea'); if (!el) return; setTimeout(() => keepInView(el), 350); });
-if (window.visualViewport) visualViewport.addEventListener('resize', () => { const el = document.activeElement; if (el && form.contains(el) && el.matches('input[type=text],textarea')) keepInView(el); });
+/* เลื่อนให้เฉพาะตอนแป้นพิมพ์เพิ่งเด้งขึ้น (จอเตี้ยลงมาก) เท่านั้น
+   ไม่งั้นตอนแขกเลื่อนจอเอง แถบเบราว์เซอร์ยืด/หด จะดึงจอกลับมาที่ช่องพิมพ์ตลอด */
+if (window.visualViewport) {
+  let vvH = visualViewport.height;
+  visualViewport.addEventListener('resize', () => {
+    const h = visualViewport.height, opened = h < vvH - 120; vvH = h;
+    const el = document.activeElement;
+    if (opened && el && form.contains(el) && el.matches('input[type=text],textarea')) keepInView(el);
+  });
+}
 $('#again').onclick = () => { resetLetter(); centerOn($('#letter')); nameIn.focus({ preventScroll:true }); };
 
 /* ---------------- ดูตัวอย่างสดจาก admin.html (iframe ?preview) ---------------- */
