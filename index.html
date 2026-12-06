@@ -255,7 +255,7 @@ body:not(.pv) .dress .slot.empty{display:none}
 
 /* --- 06 RSVP: ฟอร์มเป็นจดหมาย → กดลงชื่อ → ซองประกบซ้าย/ขวา/ล่าง → จดหมายลงซอง → ปิดซอง ประทับตรา --- */
 .sec.rsvp{padding-top:clamp(64px,10vw,110px)}
-.post{position:relative;max-width:560px;margin:0 auto}
+.post{position:relative;max-width:560px;margin:0 auto;overflow-anchor:none}
 .rl{position:relative;z-index:2;margin:0 auto;background:#fbf9f2 var(--grain);padding:clamp(40px,8vw,60px) clamp(22px,6.4vw,56px) clamp(36px,7vw,52px);text-align:left;box-shadow:0 26px 50px -30px rgba(34,35,27,.45),0 1px 3px rgba(34,35,27,.08);transition:height .6s cubic-bezier(.6,0,.2,1),width .6s cubic-bezier(.6,0,.2,1),padding .6s ease,transform .8s cubic-bezier(.55,0,.25,1)}
 .rl::before{content:"";position:absolute;inset:8px;border:1px solid rgba(34,35,27,.22);pointer-events:none}
 .rl.has-img{background:#fbf9f2 var(--lp-img) center/cover no-repeat}
@@ -1026,8 +1026,12 @@ function preloadCard(){
   const ph = SITE.photos || {}, l = [(ph.cardFront || {}).src, (ph.cardBack || {}).src, (ph.envBack || {}).src, (ph.envFront || {}).src, (ph.envFlap || {}).src, (ph.envSeal || {}).src].filter(Boolean);
   return cardPre = Promise.all(l.map(u => { const i = new Image(); i.src = u; return (i.decode ? i.decode() : Promise.resolve()).catch(() => {}); }));
 }
+let posting = false;
 async function postLetter(){
   const post = $('#reply'), L = $('#letter'), envs = $$('.evb', post);
+  posting = true;
+  /* ปิดแป้นพิมพ์ก่อน ไม่ให้จอกระตุกตอนแป้นพิมพ์หุบ */
+  if (document.activeElement && form.contains(document.activeElement)) document.activeElement.blur();
   const w = L.offsetWidth, h0 = L.offsetHeight;
   const envW = Math.min(w * 1.04, innerWidth - 24), envH = envW / 1.708;
   const cardW = envW * .84, cardH = cardW * 1.24, fh = cardH / 2;
@@ -1035,29 +1039,29 @@ async function postLetter(){
   post.classList.toggle('instant', instant);
   const pre = preloadCard();
   $('#fcBack').innerHTML = $('#ltSum').innerHTML.replace(/ id="[^"]*"/g, '');
+  /* คำนวณตำแหน่งทั้งหมดไว้ก่อน แล้วเลื่อนจอครั้งเดียว ให้เห็นทั้งการ์ดและซองโดยไม่ต้องเลื่อนอีก */
+  const L0 = L.offsetTop, foldTop = L0 + fh, top = foldTop + fh * .55, mid = (L0 + top + envH) / 2;
+  post.style.minHeight = Math.ceil(Math.max(top + envH + 40, mid + innerHeight / 2)) + 'px';
+  envs.forEach(e => { e.style.width = envW + 'px'; e.style.top = top + 'px'; });
   /* 1) ตัวหนังสือในฟอร์มจางหาย แล้วจดหมายหดเป็นขนาดการ์ด */
   L.style.width = w + 'px'; L.style.height = h0 + 'px'; void L.offsetWidth;
   L.classList.add('folding'); if (!instant) await wait(320);
   form.hidden = true; L.classList.add('shrink');
   L.style.width = cardW + 'px'; L.style.height = cardH + 'px';
-  if (!instant) { centerAt(post, L.offsetTop + cardH / 2); await Promise.race([Promise.all([pre, wait(700)]), wait(1600)]); }
+  thanks.style.marginTop = Math.max(0, top + envH - (L0 + cardH)) + 32 + 'px';
+  if (!instant) { centerAt(post, mid); await Promise.race([Promise.all([pre, wait(900)]), wait(1800)]); }
   /* 2) เปลี่ยนเป็นการ์ดกระดาษจริง แล้วพับครึ่งบนลงมา */
   L.classList.add('card2'); void L.offsetWidth;
   if (!instant) await wait(120);
   L.classList.add('folded'); if (!instant) await wait(1150);
-  /* 3) ซองเลื่อนขึ้นมาจากด้านล่าง → การ์ดลงซอง → ปิดฝา → ประทับตรา */
-  const foldTop = L.offsetTop + fh, top = foldTop + fh * .55;
-  /* ส่วน RSVP อยู่ท้ายหน้า กันที่ว่างด้านล่างไว้ให้เลื่อนซองมากลางจอได้ */
-  post.style.minHeight = Math.ceil(top + envH / 2 + innerHeight / 2) + 'px';
-  envs.forEach(e => { e.style.width = envW + 'px'; e.style.top = top + 'px'; });
-  thanks.style.marginTop = Math.max(0, top + envH - (L.offsetTop + cardH)) + 32 + 'px';
-  if (!instant) { centerAt(post, top + envH / 2); await wait(700); }
+  /* 3) ซองเลื่อนขึ้นมาจากด้านล่าง → การ์ดลงซอง → ปิดฝา → ประทับตรา (จอไม่เลื่อนแล้ว) */
   post.classList.add('ev-in'); if (!instant) await wait(950);
   L.style.transform = `translateY(${(top + envH * .055 - foldTop).toFixed(1)}px)`; post.classList.add('in-env');
   if (!instant) await wait(850);
   post.classList.add('closed'); if (!instant) await wait(750);
   post.classList.add('sealed'); if (!instant) await wait(450);
   thanks.hidden = false; $('#thanksTitle').focus({ preventScroll:true });
+  posting = false;
 }
 function resetLetter(){
   const post = $('#reply'), L = $('#letter');
@@ -1109,6 +1113,7 @@ form.addEventListener('submit', async e => {
 });
 /* มือถือ: เลื่อนช่องที่กำลังพิมพ์ให้อยู่เหนือแป้นพิมพ์ */
 function keepInView(el){
+  if (posting || form.hidden) return;
   const vv = window.visualViewport, vh = vv ? vv.height : innerHeight, r = el.getBoundingClientRect();
   if (r.bottom <= vh - 24 && r.top >= 70) return;
   const y = scrollY + r.top - vh * .35;
