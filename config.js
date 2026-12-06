@@ -5,7 +5,7 @@
    - รูป: ใส่ "src": "" เพื่อเว้นช่องรูปไว้ก่อน (เว็บจะแสดงกรอบสีเขียวพร้อมโลโก้แทน)
    ==================================================================== */
 window.SITE = {
-  "eventDate": "2027-03-22T14:00:00+07:00",
+  "eventDate": "2027-03-22T14:30:00+07:00",
   "scriptUrl": "",
   "siteUrl": "https://lp222027.github.io/LP_Wedding/",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Signature+Hotel+Airport",
@@ -57,7 +57,7 @@ window.SITE = {
     "schedSub": "กำหนดการ",
 
     "bar4": "Dress code",
-    "dressEyebrow": "what to wear",
+    "dressEyebrow": "What to wear",
     "dressTitle": "Dress Code",
     "dressSub": "โทนสีที่แนะนำ",
 
@@ -78,7 +78,7 @@ window.SITE = {
   },
 
   "timeline": [
-    { "timeEn": "2 PM", "time": "14.00", "en": "Tea and Vow Ceremony", "th": "พิธียกน้ำชาและแลกแหวน", "icon": "teapot" },
+    { "timeEn": "2.30 PM", "time": "14.30", "en": "Tea and Vow Ceremony", "th": "พิธียกน้ำชาและแลกแหวน", "icon": "teapot" },
     { "timeEn": "6 PM", "time": "18.00", "en": "Photo Session", "th": "ถ่ายภาพกับบ่าวสาว", "icon": "camera" },
     { "timeEn": "7 PM", "time": "19.00", "en": "Dinner", "th": "รับประทานอาหารเย็น", "icon": "coupes" }
   ],
@@ -96,13 +96,21 @@ window.SITE = {
     "heroEnd":  { "src": "photos/intro-end.webp", "focus": "50% 50%" },
     "detail":   { "src": "", "focus": "50% 50%" },
     "dressPoster": { "src": "photos/dress-bg.jpg", "focus": "50% 50%" },
-    "closing":  { "src": "", "focus": "50% 50%" }
+    "closing":  { "src": "", "focus": "50% 50%" },
+    "cardFront": { "src": "photos/rsvp/card-front.webp", "focus": "50% 50%" },
+    "cardBack":  { "src": "photos/rsvp/card-back.webp", "focus": "50% 50%" },
+    "envBack":   { "src": "photos/rsvp/env-back.webp", "focus": "50% 50%" },
+    "envFront":  { "src": "photos/rsvp/env-front.webp", "focus": "50% 50%" },
+    "envFlap":   { "src": "photos/rsvp/env-flap.webp", "focus": "50% 50%" },
+    "envSeal":   { "src": "photos/rsvp/seal.webp", "focus": "50% 50%" }
   },
 
   "pageBg": { "src": "photos/schedule-bg.jpg", "dim": 35 },
   /* วิดีโอพื้นหลังส่วน Dress code (แนวตั้ง ไม่มีเสียง เล่นวนสลับกัน 2 คลิป) */
   "dressVideo": { "src": "media/dress-1.mp4" },
   "dressVideo2": { "src": "media/dress-2.mp4" },
+  "dressVideo3": { "src": "media/dress-3.mp4" },
+  "dressVideo4": { "src": "media/dress-4.mp4" },
   "music": { "src": "" },
 
   /* วิดีโอหน้าแรก: video = แนวตั้ง 9:16 (มือถือ), videoWide = แนวนอน 16:9 (จอคอม ไม่บังคับ)

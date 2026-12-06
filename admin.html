@@ -151,7 +151,7 @@ details.g>summary .off{font-size:.72rem;color:var(--warn);border:1px solid rgba(
 /* ============ สถานะ ============ */
 const ORIG = JSON.parse(JSON.stringify(window.SITE || {}));
 let S = JSON.parse(JSON.stringify(ORIG));
-const ensure = () => { ['text','theme','sections','photos','music','video','videoWide','pageBg','dressVideo','dressVideo2'].forEach(k => S[k] = S[k] || {}); S.timeline = S.timeline || []; S.dress = S.dress || []; S.gallery = S.gallery || []; };
+const ensure = () => { ['text','theme','sections','photos','music','video','videoWide','pageBg','dressVideo','dressVideo2','dressVideo3','dressVideo4'].forEach(k => S[k] = S[k] || {}); S.timeline = S.timeline || []; S.dress = S.dress || []; S.gallery = S.gallery || []; };
 ensure();
 const blobs = { photos:{}, music:null, video:null, videoWide:null, gallery:{} };
 const ICONS = window.LP_ICONS || {};
@@ -170,7 +170,7 @@ frame.addEventListener('load', () => setTimeout(() => { if (!ready) { ready = tr
 function saveDraft(){ try {
   const d = JSON.parse(JSON.stringify(S));
   Object.keys(blobs.photos).forEach(k => { const o = k === 'pageBg' ? ORIG.pageBg : (ORIG.photos || {})[k]; const t = k === 'pageBg' ? d.pageBg : d.photos[k]; if (t) t.src = (o || {}).src || ''; });
-  ['music','video','videoWide','dressVideo','dressVideo2'].forEach(k => { if (blobs[k]) d[k].src = (ORIG[k] || {}).src || ''; });
+  ['music','video','videoWide','dressVideo','dressVideo2','dressVideo3','dressVideo4'].forEach(k => { if (blobs[k]) d[k].src = (ORIG[k] || {}).src || ''; });
   d.gallery = (d.gallery || []).filter(x => !String(x.src || '').startsWith('blob:')).map(({ _id, ...x }) => x);
   localStorage.setItem(DRAFT, JSON.stringify(d));
 } catch(e){} }
@@ -217,9 +217,11 @@ const PHOTO_SLOTS = [
   { k:'detail', name:'Dress code (รูปเล็ก)', hint:'แนวตั้ง 4:5', goto:'dress', max:1000 },
   { k:'dressPoster', name:'Dress code: ภาพนิ่งพื้นหลัง', hint:'แสดงระหว่างวิดีโอพื้นหลังยังโหลด (ใช้เฟรมแรกของคลิป)', goto:'dress', max:1000 },
   { k:'rsvpPaper', name:'RSVP: กระดาษจดหมาย (พื้นหลังฟอร์ม)', hint:'แนวตั้ง ราว 3:5 ภาพกระดาษเปล่า (ใส่แล้วกรอบเส้นที่วาดไว้จะหายไป) ฟอร์มจะวางทับ', goto:'rsvp', max:1400 },
-  { k:'envBack', name:'RSVP: ซองด้านหลัง (ข้างใน)', hint:'PNG สัดส่วน 1.42:1 (เช่น 1420×1000) ด้านในซองที่การ์ดจะลงไป ไม่ต้องมีฝา', goto:'rsvp', max:1600, png:true },
-  { k:'envFront', name:'RSVP: ซองด้านหน้า (ช่องใส่การ์ด)', hint:'PNG พื้นใส 1.42:1 ขนาดเท่าซองด้านหลัง ส่วนบนเว้นโปร่งใสเป็นปากซอง ให้เห็นการ์ดตอนลงซอง', goto:'rsvp', max:1600, png:true },
-  { k:'envFlap', name:'RSVP: ฝาซอง', hint:'PNG พื้นใส สามเหลี่ยมฝาซองตอนปิด กว้างเท่าซอง สูงราว 60% ของซอง (เช่น 1420×600) ระบบพลิกเปิด/ปิดให้เอง', goto:'rsvp', max:1600, png:true },
+  { k:'cardFront', name:'RSVP: การ์ด หน้า (กางออก)', hint:'PNG พื้นใส แนวตั้ง 2:3 กระดาษเปล่า มีรอยพับตรงกลาง ใช้ตอนพับการ์ดหลังกดส่ง', goto:'rsvp', max:1000, png:true },
+  { k:'cardBack', name:'RSVP: การ์ด หลัง', hint:'PNG พื้นใส ขนาดเท่าหน้าการ์ด เห็นตอนครึ่งบนพับลงมา', goto:'rsvp', max:1000, png:true },
+  { k:'envBack', name:'RSVP: ซองด้านหลัง (ข้างใน)', hint:'PNG สัดส่วน 1.71:1 (เช่น 1373×804) ด้านในซองที่การ์ดจะลงไป ไม่ต้องมีฝา', goto:'rsvp', max:1600, png:true },
+  { k:'envFront', name:'RSVP: ซองด้านหน้า (ช่องใส่การ์ด)', hint:'PNG พื้นใส 1.71:1 ขนาดเท่าซองด้านหลัง ส่วนบนเว้นโปร่งใสเป็นปากซอง ให้เห็นการ์ดตอนลงซอง', goto:'rsvp', max:1600, png:true },
+  { k:'envFlap', name:'RSVP: ฝาซอง', hint:'PNG พื้นใส สามเหลี่ยมฝาซองตอนปิด กว้างเท่าซอง สูงราว 60% ของซอง (เช่น 1373×488) ระบบพลิกเปิด/ปิดให้เอง', goto:'rsvp', max:1600, png:true },
   { k:'envSeal', name:'RSVP: ตราประทับ (ไม่บังคับ)', hint:'PNG พื้นใส สี่เหลี่ยมจัตุรัส ประทับตอนซองปิด ถ้าไม่ใส่จะใช้ตราขี้ผึ้งโลโก้ LP', goto:'rsvp', max:600, png:true }
 ];
 const THEME_NAMES = { white:'พื้นขาว (Save the Date / ท้ายหน้า)', paper:'พื้นครีม (สถานที่ / RSVP)', ink:'ตัวอักษร', olive:'เขียวมะกอก (ปุ่ม / หัวจดหมาย / ตราประทับ)', moss:'เขียวกระดาษ (Dress code)', film:'สีแถบฟิล์ม' };
@@ -239,7 +241,7 @@ function listTimeline(box){
   box.replaceChildren();
   S.timeline.forEach((it, i) => {
     const te = el('input', { type:'text', value:it.timeEn||'', placeholder:'2 PM' }); te.setAttribute('aria-label', 'เวลาภาษาอังกฤษ รายการที่ ' + (i+1)); te.oninput = () => { it.timeEn = te.value; push(); };
-    const t = el('input', { type:'text', value:it.time||'', placeholder:'14.00' }), th = el('input', { type:'text', value:it.th||'', placeholder:'คำแปลไทย' }), en = el('input', { type:'text', value:it.en||'', placeholder:'Activity (English หลัก)' });
+    const t = el('input', { type:'text', value:it.time||'', placeholder:'14.30' }), th = el('input', { type:'text', value:it.th||'', placeholder:'คำแปลไทย' }), en = el('input', { type:'text', value:it.en||'', placeholder:'Activity (English หลัก)' });
     t.setAttribute('aria-label', 'เวลา รายการที่ ' + (i+1)); th.setAttribute('aria-label', 'ชื่อกิจกรรม รายการที่ ' + (i+1)); en.setAttribute('aria-label', 'ชื่อภาษาอังกฤษ รายการที่ ' + (i+1));
     const prev = el('span', { className:'icp', innerHTML:iconSvg(it.icon) });
     const sel = el('select', {}, Object.entries(ICONS).filter(([k]) => k !== 'locket').map(([k, v]) => el('option', { value:k, textContent:v.name, selected:it.icon === k })));
@@ -351,6 +353,8 @@ function mediaUI(box){
     mk('videoWide', 'วิดีโอแนวนอน 16:9 สำหรับจอคอม (ไม่บังคับ)', 'video/mp4,video/webm', 6, 'ถ้าไม่ใส่ จอคอมจะแสดงวิดีโอแนวตั้งไว้กลางจอ บนพื้นหลังเบลอจากภาพเดียวกัน'),
     mk('dressVideo', 'วิดีโอพื้นหลัง Dress code คลิปที่ 1 (mp4)', 'video/mp4,video/webm', 3, 'แนวตั้ง ไม่มีเสียง สั้นๆ 3–8 วินาที เล่นวนสลับกับคลิปที่ 2 ระบบทำให้มืดลงเพื่อให้ตัวหนังสืออ่านง่าย แนะนำ 720×1280 ไม่เกิน 2–3 MB'),
     mk('dressVideo2', 'วิดีโอพื้นหลัง Dress code คลิปที่ 2 (ไม่บังคับ)', 'video/mp4,video/webm', 3, 'ถ้าไม่ใส่ จะเล่นคลิปที่ 1 วนอย่างเดียว'),
+    mk('dressVideo3', 'วิดีโอพื้นหลัง Dress code คลิปที่ 3 (ไม่บังคับ)', 'video/mp4,video/webm', 3, 'เล่นต่อจากคลิปก่อนหน้า แล้ววนกลับไปคลิปแรก'),
+    mk('dressVideo4', 'วิดีโอพื้นหลัง Dress code คลิปที่ 4 (ไม่บังคับ)', 'video/mp4,video/webm', 3, 'แนวนอนก็ได้ ระบบครอปให้เต็มจอเอง'),
     mk('music', 'เพลงประกอบ (mp3 / m4a)', 'audio/*', 4, 'เพลงเริ่มเล่นทันทีที่แขกแตะหรือปัดจอครั้งแรก (เบราว์เซอร์ไม่ยอมให้เปิดเสียงเองก่อนแขกแตะ) และเล่นวนต่อไปทั้งหน้า มีปุ่มเปิด/ปิดเพลงมุมขวาล่าง ใช้เพลงที่คุณมีสิทธิ์ใช้ ไฟล์ไม่เกิน 3–4 MB')
   );
 }
@@ -416,7 +420,7 @@ function finalFiles(){
   });
   if (blobs.music) { const e = extOf(blobs.music, 'mp3'); c.music.src = `media/music.${e}?v=${v}`; files.push({ path:`media/music.${e}`, data:blobs.music }); }
   if (blobs.video) { const e = extOf(blobs.video, 'mp4'); c.video.src = `media/intro.${e}?v=${v}`; files.push({ path:`media/intro.${e}`, data:blobs.video }); }
-  ['dressVideo','dressVideo2'].forEach((k, n) => { if (blobs[k]) { const e = extOf(blobs[k], 'mp4'); c[k] = c[k] || {}; c[k].src = `media/dress-${n + 1}.${e}?v=${v}`; files.push({ path:`media/dress-${n + 1}.${e}`, data:blobs[k] }); } });
+  ['dressVideo','dressVideo2','dressVideo3','dressVideo4'].forEach((k, n) => { if (blobs[k]) { const e = extOf(blobs[k], 'mp4'); c[k] = c[k] || {}; c[k].src = `media/dress-${n + 1}.${e}?v=${v}`; files.push({ path:`media/dress-${n + 1}.${e}`, data:blobs[k] }); } });
   if (blobs.videoWide) { const e = extOf(blobs.videoWide, 'mp4'); c.videoWide.src = `media/intro-wide.${e}?v=${v}`; files.push({ path:`media/intro-wide.${e}`, data:blobs.videoWide }); }
   (c.gallery || []).forEach(g => { const b = g._id && blobs.gallery[g._id]; if (b) { const path = `photos/gallery/${g._id}.jpg`; g.src = `${path}?v=${v}`; files.push({ path, data:b }); } delete g._id; });
   const text = '/* config.js — สร้างจากหน้าแอดมิน (แก้ต่อผ่าน admin.html ได้) */\nwindow.SITE = ' + JSON.stringify(c, null, 2) + ';\n';

@@ -11,7 +11,7 @@
 <meta property="og:image" content="photos/og.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="font" type="font/woff2" href="fonts/pinyon.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/garamond-italic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/kanit-thai-300.woff2" crossorigin>
 <script src="config.js"></script>
 <script src="icons.js"></script>
@@ -22,8 +22,8 @@
    สีทั้งหมดแก้ได้ใน admin.html → "สีของเว็บ" (หรือที่ตัวแปรด้านล่าง)
    ===================================================================== */
 @font-face{font-family:'Pinyon Script';src:url(fonts/pinyon.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Gilda Display';src:url(fonts/gilda.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;src:url(fonts/cormorant-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'EB Garamond';font-weight:400 500;src:url(fonts/garamond.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215;font-display:swap}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 500;src:url(fonts/garamond-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215;font-display:swap}
 @font-face{font-family:'Kanit';font-weight:300;src:url(fonts/kanit-thai-300.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC;font-display:swap}
 @font-face{font-family:'Kanit';font-weight:300;src:url(fonts/kanit-latin-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2190-2193;font-display:swap}
 @font-face{font-family:'Kanit';font-weight:400;src:url(fonts/kanit-thai-400.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC;font-display:swap}
@@ -33,8 +33,8 @@
   --white:#fdfcf8; --paper:#f5f2ea; --ink:#22231b; --soft:#57584a; --olive:#5b582c; --moss:#68663f; --film:#1d1b16;
   --cream:#f6f2e6; --line:rgba(34,35,27,.22);
   --script:'Pinyon Script','Snell Roundhand',cursive;
-  --serif:'Gilda Display','Kanit',Georgia,serif;
-  --ital:'Cormorant Garamond','Gilda Display',Georgia,serif;
+  --serif:'EB Garamond','Kanit',Georgia,serif;
+  --ital:'EB Garamond','Kanit',Georgia,serif;
   --sans:'Kanit',system-ui,sans-serif;
   --pad:clamp(24px,6vw,72px);
   --grain:url(assets/grain.png);
@@ -56,6 +56,7 @@ button,input,textarea{font:inherit;color:inherit}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:2px solid var(--olive);outline-offset:3px}
 .dk :focus-visible{outline-color:#fff2b7}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .micro{font:400 12px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase}
 .lockup{font-family:var(--script);font-weight:400;line-height:1.12;white-space:nowrap;display:inline-block}
 .lockup small{font-size:.3em;margin:0 .02em 0 -.1em;letter-spacing:0}
@@ -188,10 +189,18 @@ img.alogo:not([src]){visibility:hidden}
 /* motion: หัวข้อค้างกลางจอ แล้วเวลาขึ้นทีละช่วงตามการเลื่อน */
 .tl li .t{transition:color .4s ease}
 .tl li.cur .t{color:#fff2b7}
+/* สถานที่ใต้กำหนดการ บนพื้นหลังเดียวกัน */
+.sched .venue{max-width:480px;margin:clamp(64px,16vw,96px) auto 0;text-align:center}
+.sched .ruled{border-color:rgba(246,242,230,.55);color:var(--cream)}
+.sched .v-en,.sched .d-en{color:var(--cream)}
+.sched .tr{color:rgba(246,242,230,.86)}
+.js .sched .mo-ruled::before,.js .sched .mo-ruled::after{background:rgba(246,242,230,.55)}
+.sched .btn-line{margin-top:30px;color:var(--cream)}
+.sched .btn-line:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .sched h2{font:italic 500 clamp(42px,11.4vw,80px)/1.06 var(--ital);text-wrap:balance}
 .tl{display:grid;max-width:480px;margin:46px auto 0;text-align:left}
-.tl li{display:grid;grid-template-columns:54px 18px 46px 1fr;align-items:center;min-height:86px}
-.tl .t{font:italic 500 clamp(20px,5.6vw,26px)/1 var(--ital);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.tl li{display:grid;grid-template-columns:76px 16px 44px 1fr;align-items:center;min-height:86px}
+.tl .t{font:400 clamp(18px,5vw,24px)/1 var(--serif);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .tl .dot{position:relative;align-self:stretch}
 .tl .dot::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(246,242,230,.72)}
 .tl li:first-child .dot::before{top:50%}.tl li:last-child .dot::before{bottom:50%}
@@ -201,7 +210,7 @@ img.alogo:not([src]){visibility:hidden}
 .tl .tx{padding:12px 0 12px 8px}
 .tl .en{display:block;font:italic 500 clamp(20px,5.4vw,24px)/1.25 var(--ital)}
 .tl .th{display:block;font:300 13.5px/1.5 var(--sans);margin-top:4px;color:rgba(246,242,230,.86)}
-@media(min-width:760px){.tl{max-width:620px;margin-top:56px}.tl li{grid-template-columns:96px 34px 70px 1fr;min-height:110px}.tl .t{font-size:32px}.tl .ic svg{width:54px;height:54px}.tl .en{font-size:28px}.tl .th{font-size:15px}}
+@media(min-width:760px){.tl{max-width:620px;margin-top:56px}.tl li{grid-template-columns:128px 34px 70px 1fr;min-height:110px}.tl .t{font-size:30px}.tl .ic svg{width:54px;height:54px}.tl .en{font-size:28px}.tl .th{font-size:15px}}
 
 /* --- 04 Dress code (กระดาษเขียวมะกอก) --- */
 .moss{background:var(--moss) var(--grain)}
@@ -213,7 +222,7 @@ body:not(.pv) .dress .slot.empty{display:none}
 .dress-bg.on video{opacity:1}
 .dress-bg.swap video{opacity:0;transition-duration:.25s}
 .dress-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(52,51,30,.72),rgba(52,51,30,.58) 45%,rgba(52,51,30,.74));pointer-events:none}
-.dress .eyebrow{font:400 clamp(32px,8.6vw,42px)/1.1 var(--script)}
+.dress .eyebrow{font:italic 400 clamp(44px,12vw,72px)/1.1 var(--ital)}
 .dress .slot{width:min(46vw,196px);aspect-ratio:4/5;margin:22px auto 0;background-color:rgba(0,0,0,.12)}
 .dress h2{font:400 clamp(24px,6.6vw,34px)/1.25 var(--serif);letter-spacing:.16em;text-transform:uppercase;margin-top:32px}
 /* motion: การ์ดสีซ้อนเป็นปึก แล้วกางออกเป็นพัดตามการเลื่อน */
@@ -273,7 +282,7 @@ body:not(.pv) .dress .slot.empty{display:none}
 .rl.card .note{display:none}
 /* ซอง: มาทั้งใบจากด้านล่าง (ไม่ประกอบทีละชิ้น) ฝาเปิดรอ → การ์ดลงซอง → ฝาปิด → ตรา */
 .sec.rsvp{overflow-x:hidden;overflow-x:clip}
-.evb{position:absolute;left:50%;top:0;width:100%;aspect-ratio:1.42/1;transform:translateX(-50%);pointer-events:none;visibility:hidden;opacity:0;translate:0 70vh;transition:translate .9s cubic-bezier(.2,.8,.25,1),opacity .35s ease,visibility 0s .9s}
+.evb{position:absolute;left:50%;top:0;width:100%;aspect-ratio:1.708/1;transform:translateX(-50%);pointer-events:none;visibility:hidden;opacity:0;translate:0 70vh;transition:translate .9s cubic-bezier(.2,.8,.25,1),opacity .35s ease,visibility 0s .9s}
 .post.ev-in .evb{visibility:visible;opacity:1;translate:0 0;transition:translate .9s cubic-bezier(.2,.8,.25,1),opacity .35s ease}
 .evb-back{z-index:1}.evb-front{z-index:3}
 .ev,.ev-flap,.ev-pic{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
@@ -284,7 +293,7 @@ body:not(.pv) .dress .slot.empty{display:none}
 .evb-back{filter:drop-shadow(0 26px 30px rgba(34,35,27,.28))}
 .ev-pocket .pk{fill:#f7f5ee}
 .ev-pocket .pb{fill:#fbfaf5}
-.ev-flap{height:60%;transform-origin:50% 0;will-change:transform}
+.ev-flap{height:60.7%;transform-origin:50% 0;will-change:transform}
 .ev-flap>svg{position:absolute;inset:0;width:100%;height:100%}
 .ev-flap-b{transform:perspective(900px) rotateX(180deg)}
 .ev-flap-b path{fill:rgba(226,221,207,.97)}
@@ -292,13 +301,34 @@ body:not(.pv) .dress .slot.empty{display:none}
 .ev-flap-f{transform:perspective(900px) rotateX(90deg);visibility:hidden}
 .ev-flap-f path{fill:#f9f7f1}
 .post.closed .ev-flap-f{visibility:visible;transform:perspective(900px) rotateX(0deg);transition:transform .38s cubic-bezier(.1,.4,.3,1) .36s,visibility 0s .36s}
-.ev-seal{position:absolute;left:50%;top:58%;z-index:5;width:22%;aspect-ratio:1;transform:translate(-50%,-50%) scale(1.7);opacity:0;transition:opacity .2s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
-.ev-seal .ev-pic{object-fit:contain}
+.ev-seal{position:absolute;left:50%;top:59.5%;z-index:5;width:16%;aspect-ratio:1;transform:translate(-50%,-50%) scale(1.7);opacity:0;transition:opacity .2s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.ev-seal .ev-pic{object-fit:contain;filter:drop-shadow(0 3px 4px rgba(34,35,27,.32))}
 .ev-wax{position:absolute;inset:0}
 .ev-wax svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 3px 3px rgba(0,0,0,.32))}
 .ev-wax img{position:absolute;left:21%;top:22%;width:58%}
 .post.sealed .ev-seal{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .post.instant *{transition:none!important}
+/* การ์ดกระดาษจริง: จดหมายหดเป็นการ์ด → ครึ่งบนพับลงมา (เห็นหลังกระดาษ) → ลงซอง */
+.rl.shrink{padding:0}
+.rl.shrink>:not(.fc){display:none}
+.fc{display:none;position:absolute;inset:0;pointer-events:none}
+.rl.card2{background:none!important;box-shadow:none}
+.rl.card2::before{display:none}
+.rl.card2 .fc{display:block}
+.fc-bot,.fc-top{position:absolute;left:0;width:100%;height:50%}
+.fc-bot{bottom:0;background:#fbf9f2 var(--grain);filter:drop-shadow(0 16px 18px rgba(34,35,27,.2))}
+.fc-top{top:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:perspective(1400px) rotateX(0deg);transition:transform 1.05s cubic-bezier(.55,.05,.25,1)}
+.rl.folded .fc-top{transform:perspective(1400px) rotateX(-180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf9f2 var(--grain)}
+.fc-b{transform:rotateX(180deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:max(6px,calc(31% - 29px)) 14px 0;transition:padding .8s cubic-bezier(.55,0,.25,1);text-align:center;background-color:#f6f3e8}
+.has-card .fc-bot,.has-card .fc-f,.has-card .fc-b{background-color:transparent}
+.has-card .fc-bot{background:var(--cf) center bottom/100% 200% no-repeat}
+.has-card .fc-f{background:var(--cf) center top/100% 200% no-repeat}
+.has-card .fc-b{background:var(--cb) center bottom/100% 200% no-repeat}
+.post.in-env .fc-b{padding-top:max(6px,calc(14% - 29px))}
+.fc-b .m-from{font-size:11.5px;line-height:1.25}
+.fc-b .m-from b{font-size:clamp(16px,4.6vw,20px)}
+.fc-b .m-ans{font-size:10px;margin-top:3px}
 .thanks{position:relative;z-index:6;margin-top:28px;animation:tUp .8s cubic-bezier(.2,.7,.2,1) both}
 .thanks .script{font:400 clamp(50px,13.6vw,78px)/1.08 var(--script)}
 @keyframes tUp{from{opacity:0;transform:translateY(10px)}}
@@ -520,17 +550,14 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
     <h2 class="rv" id="schH" lang="en" data-t="schedTitle">Wedding Day Schedule</h2>
     <p class="sub-th rv" data-t="schedSub">กำหนดการ</p>
     <ol class="tl rv mo-tl" id="tlItems"></ol>
+    <!-- สถานที่ (อยู่ใต้กำหนดการ ใช้พื้นหลังเดียวกัน) -->
+    <div class="venue" id="invite" data-section="invite" data-goto="invite" role="group" aria-label="สถานที่และวันที่">
+      <div class="ruled rv mo-ruled"><p class="v-en" lang="en" data-t="venueEn"></p><p class="tr" data-t="venueName"></p><p class="d-en" lang="en" data-t="dateLong"></p><p class="tr" data-t="dateTh"></p></div>
+      <a class="btn-line rv" id="mapBtn" href="#" target="_blank" rel="noopener"><span data-t="mapBtn">ดูแผนที่</span><span class="sr"> (เปิดในแท็บใหม่)</span></a>
+    </div>
   </div>
 </section>
 
-<!-- ============ สถานที่ (ใต้กำหนดการ) ============ -->
-<section class="sec paper invite" id="invite" data-section="invite" data-goto="invite" aria-labelledby="invH">
-  <h2 class="sr" id="invH">การ์ดเชิญ</h2>
-  <div class="inv-solo">
-    <div class="ruled rv mo-ruled"><p class="v-en" lang="en" data-t="venueEn"></p><p class="tr" data-t="venueName"></p><p class="d-en" lang="en" data-t="dateLong"></p><p class="tr" data-t="dateTh"></p></div>
-    <a class="btn-line rv" id="mapBtn" href="#" target="_blank" rel="noopener"><span data-t="mapBtn">ดูแผนที่</span><span class="sr"> (เปิดในแท็บใหม่)</span></a>
-  </div>
-</section>
 
 <!-- ============ 04 Dress code ============ -->
 <section class="sec moss dk dress" id="dress" data-section="dress" data-goto="dress" aria-labelledby="drH">
@@ -558,18 +585,18 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
   <div class="post" id="reply">
     <!-- ซอง: ใส่รูปเองได้ใน admin → รูปภาพ (ซองด้านหลัง / ด้านหน้า / ฝาซอง / ตรา) ถ้ายังไม่ใส่ จะใช้ซองที่วาดไว้ -->
     <div class="evb evb-back" aria-hidden="true">
-      <img class="ev-pic" data-slot="envBack" alt=""><svg class="ev ev-back" viewBox="0 0 142 100" preserveAspectRatio="none"><rect width="142" height="100"/></svg>
-      <span class="ev-flap ev-flap-b"><img class="ev-pic" data-slot="envFlap" alt=""><svg viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 0h142L74.2 56.6q-3.2 2.4-6.4 0z"/></svg></span>
+      <img class="ev-pic" loading="lazy" decoding="async" data-slot="envBack" alt=""><svg class="ev ev-back" viewBox="0 0 142 100" preserveAspectRatio="none"><rect width="142" height="100"/></svg>
+      <span class="ev-flap ev-flap-b"><img class="ev-pic" loading="lazy" decoding="async" data-slot="envFlap" alt=""><svg viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 0h142L74.2 56.6q-3.2 2.4-6.4 0z"/></svg></span>
     </div>
     <div class="rl rv mo-letter" id="letter">
-      <svg class="postmark" viewBox="0 0 132 76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 24q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><path d="M2 32q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><path d="M2 40q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><path d="M2 48q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><circle cx="92" cy="36" r="31" stroke-width="1.3" stroke-dasharray="2.4 2.2"/><circle cx="92" cy="36" r="24" stroke-width=".9"/></g><circle cx="92" cy="36" r="22" fill="currentColor" opacity=".1"/><text x="92" y="31" text-anchor="middle" font-size="5.6" letter-spacing=".8" fill="currentColor" font-family="Gilda Display,serif">LEE · PRAEW</text><text x="92" y="44" text-anchor="middle" font-size="7.6" letter-spacing=".4" fill="currentColor" font-family="Gilda Display,serif">22.03.27</text></svg>
+      <svg class="postmark" viewBox="0 0 132 76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 24q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><path d="M2 32q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><path d="M2 40q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><path d="M2 48q7-4 14 0t14 0 14 0 14 0" stroke-width="1.1"/><circle cx="92" cy="36" r="31" stroke-width="1.3" stroke-dasharray="2.4 2.2"/><circle cx="92" cy="36" r="24" stroke-width=".9"/></g><circle cx="92" cy="36" r="22" fill="currentColor" opacity=".1"/><svg class="pm-logo" x="73" y="21.6" width="38" height="10.7" viewBox="5.6 6.1 348.6 97.9" fill="currentColor"><path d="m75.8 46-.3.6-.6 1.2-2.2 4.1a33 33 0 0 0 10.6-3.7l2.6-1.3q.8-.4 2.3-1.8t2.5-2l2-1.4 2.2-2.2 1.4-1.3 1-1.7 1.2-1.7.8-.8q.5-.5.6-.5l.4-.5 1.3-2.6q.8-1.2 1.5-3.7.7-2.4.7-4.3 0-1.3-1-2.3-.7-.9-2.7-.9-2.5 0-6 3a8 8 0 0 0-2.2 2q-1 1.1-1.8 1.6l-.4.4-.1.4-.4.7q-2.1 3.3-2.7 3.3l-2.9 4.5-.6.8-.6.6a7 7 0 0 0-1.7 2.6 21 21 0 0 1-4.9 6.8M56.5 31.1q-1.2-1.2-2.4-3-.9 2.4-.9 4l.7 4.7q0 1 1.4 3.2 1.4 1.4 2.6 1.4.9 0 .9-2.1 0-1.4-.4-2.6-.5-4-2-5.6M39.9 86.8q.6-.4 2.6-2.6 1.9-2.1 2.7-2.7l-1.3-1-2.7-1.5-1.8-1.1a5 5 0 0 0-2.1-1q-1-.2-1.8-.7-.8-.6-1.4-.7l-1-.3-1-.3-.6-.1q-.6 0-4.1-1.5a31 31 0 0 0-8.4-.8 13 13 0 0 0-4.3.7q-2.1.8-3 1.4-1.5.6-3 2.4a8 8 0 0 0-1.7 4.6 8 8 0 0 0 .8 3.4 7 7 0 0 0 2.1 2.7l1.1 1 .8.8.7.4.9.6q.7.5 1.5.7l1.4.4 4.8 1.2 3.3.2q2.2 0 4.5-.5l3.9-1.2q1.4-.6 1.6-.9.4-.5 2.8-1.4.6-.1 1.3-1zm3.7-38.3a32 32 0 0 0-4.8-2.5l-2.9-2.2q-2.4-2-2.9-2.1l-1.4-1.4-1.7-1.8a20 20 0 0 0-2.9-3.2L25.3 33l-1.2-2a15 15 0 0 1-1.7-6.4V24q0-2.2 1.3-4.7a9 9 0 0 1 3.8-3.3q2.9-1.5 6.2-1.5a27 27 0 0 1 8.6 1.3l1.5.4q.8 0 2.1 1l2.3 1.4q1.8.8 3.5 1.8l2.9 2.5q.3-.8 1.3-2l2.3-2.8q.5-1.5 1.8-1.6l.6-.3 2.5-2q2.4-1.5 6.4-1.5 1.2 0 1.4 1.2 0 .2-.7.5l-1.2.3h-1.2l-1.7-.2q-1.6 0-3.5 1.3-1.5.9-2.2 1.6l-.8 1q-.5.4-.8 1-.5.3-.8.7l-.5.8-.4 1q-.8 1-1.3 2.2 1.6 1.5 2 2l2.6 4q1.8 3.3 2.2 5l.2 1.8q0 3-1.3 4l-.5.5-.6.6-1 .4q-.5.3-1.4.2h-1l-.9-.2q-.3 0-.6-.4l-.4-.3-.4-.5-.4-.4a7 7 0 0 1-2.4-4.4l-.1-2.1q0-2 .7-5.5l.6-2.2-1.4-2-.7-.8a24 24 0 0 0-4.5-3.6q-.9-.6-1.8-.8l-.7-.4a14 14 0 0 0-4.3-2.2l-2.6-.8a16 16 0 0 0-3.6-.4q-4.8 0-7.3 3-1.3 1.7-1.5 2.3-.3.6-.3 1.8l.2 2.8q.5 2.6 4.5 8a48.3 48.3 0 0 0 6.7 6.2q.6 1.2 1.7 1.4.3 0 .6.6l.6.6q.5 0 2.7 1.5 2.3 1.3 2.7 1.3l1.4.8 1.7.9 1 .8.6.3.5.1 1 .5 2.5 1 2 .7 3.1.9q4.5 1 7.6 1l.8-1.1.3-.5.4-.9.7-1q.6-.6 2-3 1.4-2.2 2-2.7 1-.9 3-4.5 1.2-1.5 2-2.2l.9-.9.6-.9.5-.7q.4-.2 1-1.2.4-.9 1.2-1.8l1.8-2 3.1-3.7 1-.7 1-.8q.8-.6 1.2-1.2l.3-.6q1.3-.4 3.9-2.2 3-2.1 7.6-2.2 2.3 0 3.6 1.5 1.5 1.3 1.7 3l.1 1.6a26 26 0 0 1-.6 4.6l-1 2.3-1.2 2.9q-.3.3-.8 1.5l-1 1.9q-1.2 2-3.4 4.2-1.2 1.4-3 2.6a5 5 0 0 0-1.8 1.3l-1 1-2.2 1.2-2.2 1.3q-1.2 1.3-4.4 2.4l-1.2.6-4.6 1q-.2.3-1.1.2l-.5.3-.4.2q-1.8.5-4.3.7l-1.3 2-1 1.6-.8.6-.6 1-1 1.5-3.8 5.1-1.4 2.1-.8 1-.9 1.1-.3 1q-.7 1.5-1.7 1.7l-.4.3-.4.7-.5.9-2.9 4-2.1 2.2a54 54 0 0 1 7.5 4.7l1.4 1q.6.5 1.7.6l1 .4.4.6.4.4 2.6.8 4.2 2q5.5 2 7.7 2 3.3 0 5.3-1.7l1.2-.9 1.4-1.3q1.6 0 1.6.6 0 .3-.4.7l-1 .9-.7.7-2 1.6a10 10 0 0 1-3.8 2.2l-1.6.6a13 13 0 0 1-3.8.5q-.6 0-1.2-.2a62 62 0 0 1-8-1.8l-3.1-1.7-2.5-1.5q-1.5-.5-3.5-2.3a16 16 0 0 0-4-2.8l-3.8-2.8-.4.5-1.3 1.3-1 .7a46 46 0 0 0-5.9 4.2 24 24 0 0 1-7.7 2.5q-.3.3-5 1.4a43 43 0 0 1-7.5 0 25 25 0 0 1-5.7-1.6l-1-.4q-1-.4-3.6-2.4-1.6-1.3-2.8-3.7a11 11 0 0 1-1-6l.2-1q0-.5.4-1.1l1-2q.6-.7.6-1 .4-.4 1.5-1.2l1.2-.9q.8-.7 2.7-2a10 10 0 0 1 3.2-1 28 28 0 0 1 8.3-.3 25 25 0 0 1 5.3 1.3l4.7 1.6 1 .5 4.6 1.9 5.5 2.5q.8.3 1.5.8l1.2-1.3q2.4-2.6 3.4-5.3.1-1.2 1.9-2.9 1.9-1.5 2.2-2.9.7-.8 1.6-2.3 1-1.6 1.3-2.4l1.2-1.4 1.4-2a10 10 0 0 1 1.8-2.3q.4-.3 1.3-1.8-5.1-.3-9.6-1.5-7.7-1.7-11.6-3.8"/><path d="M104 76a11 11 0 0 0 1.8-2.3q.6-.6 1-1.2l.4-1.5.2-1.5q0-1.1-.3-1.6-.4-.7-1.5-.7-.8 0-1.4.3l-1.5.4-1.2 1-1.2 1-1 1.1-1 1.2-.8 1.3-.7 1.4-.9 1.3-.4 1.4-.7 1.4q-.2.8-.6 1.4l-.5 1.5 1.4-.5 1.4-.6 1.4-.6 1.3-.7 1.2-.8 2.5-1.6zm-9 22.8a10 10 0 0 1-3-.5q-.8-.4-1.4-.9l-1.3-.8-1-1.2q-.6-.6-.9-1.3l-.5-1.5-.5-1.5q0-.7 0-1.6v-1.5l.1-1.5.3-1.5.3-1.5.4-1.5.5-1.4.8-1.4.5-1.4.9-1.3.9-1.2 1-1.3q.3-.6 1-1.1l1-1.1 1-1.1 1.1-1 1.2-1.2 2.5-1.8 1.4-.8 1.5-.6 1.5-.3q.7-.2 1.6-.3l1.5.3 1.6.2 1.5.7q.6.4 1 1.2.5.6.7 1.4 0 .7 0 1.6 0 .7-.2 1.6l-.8 1.5-1 1.2-1.1 1.2q-.7.5-1.3 1l-1.2.9-1.2.8-1.3.8-1.3.8q-.7.2-1.3.6l-1.4.6-1.3.7-1.4.6-1.3.5-1.4.6-1.4.5-.3 1.5-.2 1.6q-.2.8-.3 1.6l-.2 1.6a10 10 0 0 0 .4 3.1q.3.8.8 1.4t1.2.9q.7.3 1.6.3l1.6-.2 1.5-.3 1.5-.5 1.5-.8 1.3-.8 1.2-1 1.2-1.1 1-1.3.9-1.1c.8.2.8.2 1.3.8l-.6 1.2-1 1.2-1 1-1 1.1-1.2.9-1.1.9-1.3.8-1.3.7-1.4.5q-.8 0-1.4.2-.7.3-1.5.4zM128.6 76.2l1-1.2 1-1.2.7-1.3.3-1.5.2-1.5q.2-1.2 0-1.7-.5-.7-1.6-.6l-1.5.3-1.4.6-1.3.9-1.2.9-1 1.1-1 1.2-.7 1.4-1 1.2q-.2.7-.6 1.4l-.5 1.4-.6 1.5-.7 1.3-.4 1.5 1.3-.6 1.3-.7 1.4-.5 1.4-.6 1.2-.8 1.2-.9q.8-.3 1.3-.7zm-9.1 22.6h-1.6l-1.5-.6q-.8-.2-1.4-.6-.7-.3-1.3-.8t-1-1.1q-.5-.7-.7-1.5-.4-.6-.7-1.4l-.5-1.5-.2-3.1.3-1.5.3-1.5.3-1.5.4-1.5q.3-.8.7-1.4l.5-1.4.7-1.4.8-1.3q.3-.7 1-1.2l.8-1.3 1-1.2 1-1.2 1-1 1.2-1 1.1-1.1 1.3-1 1.4-.8 1.3-.8 1.5-.5 1.5-.3q.8-.2 1.6-.3h1.6l1.5.4q.8.3 1.4.8.8.4 1.2 1l.5 1.5.2 1.6q0 .8-.6 1.5l-.6 1.5-.9 1.3q-.6.7-1.1 1.2-.7.5-1.3 1-.5.4-1 1l-1.4.7-1.3.8-1.3.7-1.3.7-1.3.7-1.4.5-1.3.8-1.4.6-1.4.4-1.5.4q-.1.7-.4 1.6 0 .7-.2 1.6l-.1 1.6-.2 1.6.1 1.6.3 1.5.7 1.5 1.3.8q.7.2 1.6.3l1.6-.2 1.5-.3a13 13 0 0 0 3-1.2l1.3-1 1.2-1q.7-.4 1.2-1l1-1.2 1-1.3c.7.2.8.2 1.4.8L133 91l-1 1.2-1 1.1q-.4.7-1 1l-1 1-1.3.8-1.2.8q-.7.3-1.5.5-.6.4-1.3.6l-1.4.5-1.5.2zM177 91.8q-.2.2-.5 1l-1.8-1.4-.4-.2-.7-.4-.5-.6-.9-.9-.8-.6-1.4-1.4-3.3-3.5-.6-1.2-2.3-4q-1.3-2.5-3.5-6.1l-1.3-3.2-1.1-2.5-.4-1.2-.9-5.3a24 24 0 0 1-.7-7.8 12 12 0 0 1 1.4-5.9q0-1.5 2.5-2.6 1.5-.8 2.9-.8.8 0 2.1.4l3.3 1.2q.8.3 1.2 1.1l.4 1 1.5 1.4 1.5 1.7 1.7 2.5.1.7.2.4.4.3.7 1 .5 1q1.4 2.4 2.3 4.9a63 63 0 0 1 1.5 20.5l-.3 1.3-.4 4q-.3 1.7-2.4 5.2M254 18.2a8 8 0 0 0-6-2.7 15 15 0 0 0-3.8.5l-2.4 1-.6.4q-.5.1-1.7 1.3-1.2 1-1.5 1l-2.3 1.4q-1.2.3-5.6 5.2l-5 5.3-1 1.4q-.5 1-.8 1.3l-1 1.6q-.6.9-1 1t-4.4 5.3a49 49 0 0 0-5 7.8q.7-3.1 1.6-5.5a44 44 0 0 1 2.4-7.6l.1-1 .5-1.4.7-1.7q.3-2 2.5-8.8a31 31 0 0 1 3.7-8l.5-.7 1-1 .3-.2 3.8-.7q3.3-1.2 3.3-2.2 0-.6-1-1.2t-1.7-.6q-.5 0-3.8 1.5-.7.3-1.6 1.3t-2.3 1l-2.4-.3-3.6-.7-2.4-.5a58 58 0 0 1-15.3-3.9 24 24 0 0 0-17-.2q-.8 0-2 .8-1.2.7-1.7 1.2l-1.9 1.3-.6.4q-1.3.3-3.7 4.2-.9 1.2-1.2 2.6l-.4 2.3a44 44 0 0 0 .3 7.1q0 .8 1 2.6 1 2 1 2.4.2.8 2.7 3.6 2.6 3 3.3 3.5.4.2 1.1 1.1t1.4 1.3l5.5 3a13 13 0 0 0 6.9 2q3.8 0 5-1l.5-.5.8-.8.9-1 .9-1.7q.7-2.4.7-5.3v-4.5q0-4-1-5-.2 0-1.1-1.8t-1.6-2.3a6 6 0 0 0-2-2q-1.2-.7-2.5-.7-.5 0-1.5.8l-1.1 1q0 .5 1.1.5.7 0 1.8.6 1.2.4 1.3.7c1 1 2 2 2.5 3q2 3.9 2.2 5.5l.6 2.5v.4l-.1.4-.2 3.3a12 12 0 0 1-1.4 3.8 4 4 0 0 1-2 1.8q-1 .5-2.6.5-.9 0-3-1-2.2-.8-3.4-1.6-1-.2-2.6-2-1.8-1.7-2.4-2.5l-3-3.7q-1.4-1.5-1.5-2t-1-1.4l-1.1-1.6a18 18 0 0 1-1.8-5.7 39 39 0 0 1 0-6.3l.3-1.4.9-1.8.4-.7.5-.9q1.1-1.6 3-2.8a10 10 0 0 1 3.3-1.5 20 20 0 0 1 8.3 0l2.8.5 1.7.3 4.4 1.5 6.6 1.8 3.2.4q.5.3 2.8.7l3.3.8 5.7.3-5 4q-.7 1.5-1.6 2.3l-.7 1-.6 1.5-.4 1.4q-.4.5-.8 2l-.8 2.2q-.5 1-1 3l-.8 2.6q-.3.6-.3 2.2-.1 1.5-.4 2.3l-1.4 4.4-.1.2v.2q-1 2.3-1 3.2 0 1.4-1.2 3.3a50 50 0 0 0-3.5 9.9q-.4 2.5-1 3-.2.2-.5 1l-1.3 5.8a53 53 0 0 1-2.6 7.4l-.6 2-.5.6-.3.6a15 15 0 0 1-1.6 4.5l-2 3.6q-.5 1.2-2 3-1.4 1.8-2.7 2.5a6 6 0 0 1-3 1l-2.1-.3h-.4l-.3-.1-2.5-1 2-3.3q1.7-3 2.9-7.7a46 46 0 0 0-1.3-24.7l-.4-1.3a5 5 0 0 0-1.7-2.2l-.3-.6-1.2-2.6a22 22 0 0 0-2.5-3.7 21 21 0 0 0-3.4-3.6q-2-1.5-4-2a20 20 0 0 0-5.3-.6q-5 0-7.9 4.1a12 12 0 0 0-1.7 6.8 36 36 0 0 0 1 9.5q.4 3.3 2.7 8.4a43 43 0 0 0 4.2 8l1 1.8q.8 1.6 1.5 2.4.4.3.6 1.1 0 .8.4 1 .2 0 1.6 1.5l6.4 6.6 2.2 1.7a28 28 0 0 1-3.5 4.6q-4 3.2-7 3.2-1.1 0-2.1-.3l-1.2-.3q-.6 0-1.2.5t-.7.8q0 1 2.5 1 5 0 9.2-3 4-3 6-5.4Q181 97 185 97q2.7 0 6-2.3a27 27 0 0 0 5.1-4.7q2-2.4 2.1-3.2a38 38 0 0 1 3-5.1q.2-.3.7-2.5.6-1.7 1.1-2.2 1.2-2 3.2-8.8a105 105 0 0 1 7.8-19l2.8-4.4.9-1.6 1.4-1.7q1-1.5 1.6-1.8.2-.5 1.4-1.8L227 32l2.8-2.8q.1-.8 1-1.4l.2-.2.4-.3.4-.4.7-.7.8-.8q.5-.6 1.5-1.6a57 57 0 0 1 5.5-4.2q2.2-1.5 3.4-2 1-.4 3-.4t2.9 1.9q1 2 1 5.1 0 3.6-2.2 10.8-.2 1-1.2 2.5l-1.2 2.3-1.2 2.1q-1 1.9-1.6 2.6l-5.5 6.7q-1 1.1-2.8 2.5l-1.5 1.2-4 3.1q-.6.5-3.4 2l-3.1 1.6q-.8.6-3.2 1.2l-3.1.6-1.3-.2-1.8-.2q-1.2 0-1.8.6t-.6 1.2q0 .3.2.3l.7.2h2.4l1.4-.3 2.1-.2h-.2l3.1-.7q2.6-.5 3.5-1l1.2-.4 6.7-2.4a20 20 0 0 0 4-2.4l5.1-4.1a9 9 0 0 0 2.2-1.7 14 14 0 0 0 2.3-2.5l2.9-3.2q1.2-1.2 1.6-2l1-2 .7-1.1q.5-.5 1.3-2l.2-1q.2-1 .6-1.8.8-1.1 1.8-4.7 1-3.5 1-7 0-4-2.7-6.7"/><path d="M137.7 85.4q-.5 0-.8.3-.5 0-.8.4l-.5.6-1 1.5q0 .5-.3.8l-.4.9-.3.8-.3 1-.2.8v1l-.1.8.1 1.2q.3.6 1 .6.4 0 1-.4l1.3-1.3.5-.7.4-.7.4-1 .3-.8.4-1 .2-1 .2-.9.2-1-.1-.8q-.1-.5-.5-.8-.3-.2-.7-.3m2 10.5q.6 0 1-.4l.8-.7.5-.8.6-.8q.4-.1.5.4l-.5.8-1.3 1.5-.7.6-1 .4-.9.2q-.4 0-.7-.2-.4-.1-.5-.5l-.2-.8V95l.2-.7h-.3l-.6.9-.7.7-.7.7-.9.5-1 .1-1-.1-.7-.6-.5-.7-.2-1-.2-.9.1-1 .2-.8.3-1 .4-.8.3-.9.5-.8.6-.8.6-.8.6-.6 1.5-1.2 1-.3.9-.2q.5 0 1 .2l.6.7q.3.4.4.9l.4-.8q0-.4.4-.7t1 0c.4 0 .6-.4.9 0s-.1.5-.3 1l-.3.9-.3 1-.3.9-.4 1-.2 1-.4.8q0 .6-.2 1l-.3 1-.2.9-.1 1q0 .5.4.5M152.4 97.2q-.5 0-.8-.2t-.6-.6-.1-.9v-.8l.3-1 .3-.8q0-.4.3-.8l.3-.9.2-.8.3-.8.3-.8.3-.8q0-.4.3-.8l.1-.8q0-.7-.5-.7-.3 0-.8.5l-.7.5-.7.7-.5.7-.6.8-.4.8-.4.8-.5.8-.7 1.7-.4 1-.3 1-.4.9-.3 1H144l.2-.9.3-.8.3-.9.3-.8.3-.9.3-.8.2-.8.4-.9.2-.8q0-.5.3-.9l.1-.8.1-1q0-.7-.5-.7-.3 0-.8.4l-.7.5-.5.7-.5.7q-.4 0-.6-.3l.6-.8.6-.7.6-.7.8-.5.8-.5h1.7l.5.7.1.8-.1 1-.1 1-.2.9q.4-.4.6-.8l.5-.7.5-.7.6-.7.7-.6.7-.5.8-.4h.9l1 .1q.4.3.6.7v1.9l-.3 1-.3.8q0 .5-.2 1l-.3 1-.4.7-.2 1-.3.8q-.2.4-.3.8l-.1.9q0 .5.4.5l.7-.3.7-.5 1.1-1.2.5-.7q.3 0 .5.4l-.5.7-.5.7-.6.6-1.5 1-.8.4zM164.8 85.5l-.8.2-.7.4-.6.6-.5.7-.5.8-.7 1.7-.2.9-.2.9q0 .4-.3.8l-.2 1v.8l.1.8q0 .4.3.7t.7.3 1-.4l.7-.7.5-.7.5-.7.5-.8.4-.8q0-.4.4-.9 0-.4.3-.8l.3-1 .3-.8.2-1 .2-.8-.6-.9q-.4-.3-1-.3M163.1 96l-.8.7a4 4 0 0 1-2 .6q-.5 0-1-.3-.4 0-.7-.6l-.5-.8-.2-1-.2-.9v-1q.2-.3.3-.8l.3-1q.2-.4.3-.8l.4-1 .6-.7.6-.7.5-.8.7-.7q.3-.4.7-.6l.8-.5 1-.2.9-.2.7.1q.5 0 .8.3l.5.6h.1q.1-.4.2-1l.3-.8.3-.9.3-.8q.1-.4.2-1l.4-.8v-1q.1-.6-.1-.8-.4-.3-1.3-.3-.1-.4.2-.6t.8 0h3.3l.2.1-.4 1-.2.8-.3.8-.2.8-.4.9-.3.8-.2 1-.2.8-.4.8-.1.9-.4.8-.2 1-.3.8q0 .4-.3.8l-.2 1q-.2.3-.3.8l-.3 1-.3 1-.2.9-.2 1q.1.5.5.5t.9-.4l.7-.7.7-.7.5-1q.4 0 .5.5l-.6.7-.4 1-.7.6-.7.6-.8.4q-.4.3-1 .3t-.8-.2q-.5-.2-.7-.6l-.2-.8.2-.8.1-.8q0 0-.1 0l-.5.6-.4.6zM244.8 63.8q.8 0 1.4.3.8.2 1.4.6.7.4 1 1 .5.8.7 1.5l.2 1.5-.5 1.7q-.5 1-1.1 1.5a3 3 0 0 1-1.7.5q-1 0-1.7-.4t-1-1.4q-.4-.7-.6-1.6-.1-1.8-1.3-1.9-.7 0-1.5.7l-1.3 1.2-1 1.4-1 1.3-1 1.3-.6 1.6-1.1 1.3-.7 1.5-.8 1.5-.8 1.5-.7 1.5-.7 1.5-.7 1.6-.6 1.5-.7 1.5-.6 1.4-.7 1.5-.5 1.5-.6 1.5-.7 1.4-.5 1.6c-.8.2-.8-.1-1.6-.1h-3.1c-.8 0-.8.3-1.6 0l.7-1.5.5-1.6.6-1.6.5-1.6.8-1.5.5-1.6.7-1.6.6-1.5q.3-1 .5-1.7l.7-1.5.6-1.6.7-1.5.6-1.6q.3-1 .5-1.8l.6-1.7.4-1.7.1-1.8q0-.8-.2-1.4-.3-.7-1-.7t-1.5.6q-.7.3-1.4.8l-1.1 1.2-1.2 1q-.4.7-.9 1.4l-1 1.2c-.8-.1-.8-.2-1.3-.8l.8-1.4 1.1-1.3 1.1-1.3 1.3-1.1 1.2-1.2 1.4-1 1.4-1 1.7-.3q.8-.3 1.6-.4 1 0 1.6.3.9.4 1.2 1.1l.6 1.5v1.6l-.2 1.7-.4 1.7-.5 1.7-.4 1.6-.6 1.7q.2.3.6 0 .4-.8.6-1.7l1-1.4.7-1.6 1-1.4 1-1.4q.5-.8 1.1-1.3l1.2-1.3 1.4-1q.8-.6 1.5-.8.7-.6 1.5-.8zM264.5 66l-1.5.3-1.4.6q-.6.4-1.3.9l-1 1.1-1 1.3-1 1.1-.8 1.5-1.6 3-.8 1.4-.7 1.5q-.3.8-.5 1.6-.4.8-.6 1.6-.4.7-.6 1.6-.2.7-.3 1.6l-.3 1.7q-.1.7-.4 1.6v3.2q0 .8.3 1.5t.8 1.1 1.3.6q.7 0 1.5-.4l1.3-.7 1.3-.9 1.1-1 1-1.3q.7-.7 1.3-1.3l.8-1.4 1-1.4.8-1.4.6-1.6.7-1.4.8-1.4.5-1.5.5-1.6.6-1.5.3-1.6.4-1.6q0-.9 0-1.6l.2-1.8-.4-1.7q-.5-.9-1.2-1.2-.7-.5-1.7-.5m4.3 28.3q.8-.1 1.5-.5l1.3-.9 1.2-1 1-1.2 1-1.2 1-1.2 1-1.4c.7.3.8.4 1.3 1l-1 1.4-1 1.3-1 1.3-1 1.3-1.2 1.1-1.3 1-1.3 1-1.4.8q-.7.2-1.6.3l-1.6.2q-.9 0-1.6-.2l-1.3-.8-.8-1.4v-1.6l.1-2 .4-1.9q0-.1-.3 0l-1 1.2-.7 1.2-1.1 1-1 1q-.6.7-1.3 1l-1.3 1-1.4 1-1.7.3q-.7.2-1.6.1-.9 0-1.8-.2-.7-.2-1.6-.7l-1.3-1.2-1-1.5-.4-1.7q-.4-.7-.5-1.7l.2-1.8.2-1.7q0-.7.2-1.7l.5-1.6.6-1.6.7-1.6q.2-.7.5-1.6l.8-1.5 1-1.4.8-1.5 1.1-1.3.8-1.5 1.3-1.2 1-1.3 1.4-1.1L257 67l1.4-1q.7-.6 1.4-1 .8-.3 1.6-.5t1.6-.6h1.7a7 7 0 0 1 3 .7l1.2 1 .8 1.4q.2.7.2 1.6 0 0 .1 0l.8-1.4.7-1.3c.3-.7.1-1 .8-1.3s.9 0 1.7 0l1.8.1c.9 0 1.2-.8 1.8-.1.5.6-.3.8-.6 1.5l-.7 1.5-.6 1.6c-.3.7-.1.8-.4 1.5l-.6 1.6-.6 1.5-.5 1.6-.6 1.5c-.3.8-.5.7-.8 1.5-.2.8-.3.8-.6 1.5l-.5 1.6-.6 1.6-.5 1.6-.6 1.6-.4 1.6q-.2.9-.6 1.6 0 1-.2 1.7l-.5 1.6q0 1.5 1.2 1.5"/><path d="m295.6 75 1-1.1 1-1.2.6-1.4.7-1.4v-1.5l-.1-1.7q-.4-.6-1.6-.5-.7-.2-1.6 0l-1.5.9q-.7.3-1.4.8l-1 1.3-1.2 1.2-1.1 1.3q-.3.7-.7 1.5l-.9 1.4-.6 1.6-.6 1.5-.8 1.5-.5 1.6 1.6-.7 1.5-.7 1.5-.8 1.6-.7q.8-.3 1.4-1 .8-.3 1.4-.9zm-9 22.6-1.8-.1q-.9-.2-1.6-.6-1-.2-1.6-.7t-1.2-1.2q-.7-.6-1.2-1.3l-.7-1.6-.6-1.7v-1.7q-.1-1-.1-1.7 0-.8.3-1.7v-1.6l.5-1.6q.3-.7.7-1.5l.4-1.6.8-1.5.8-1.4.8-1.5 1.1-1.2 1-1.3 1-1.3 1.2-1.1 1.2-1.2 1.3-1 1.2-1 1.3-.9 1.4-.6 1.5-.7 1.5-.3 1.6-.2 1.5.2q.9 0 1.6.3A5 5 0 0 1 303 66q.5.5.7 1.4 0 .7 0 1.6 0 .7-.3 1.6a9 9 0 0 1-1.7 2.7l-1.3 1-1 1.3-1.4 1q-.7.3-1.5.7l-1.3 1-1.4.7-1.5.6-1.4 1-1.5.5-1.5.7-1.6.4-1.5.6-.3 1.6-.2 1.6q-.2.8-.3 1.6-.2.7-.3 1.6l.2 1.6q0 .8.4 1.5.2.8.6 1.4.6.6 1.3.9.7.2 1.6.3l1.5-.3 1.6-.3 1.5-.5 1.5-.6 1.3-.9q.7-.5 1.2-1.1l1-1.1 1.2-1.2.9-1.2c.8.3 1 .1 1.4.8q-.4.7-1 1.3-.2.8-.8 1.4l-2.3 2.3-1.3 1-1.3 1q-.7.2-1.5.5l-1.4.8-1.6.2q-.7.3-1.6.3zM331.1 78.3l.2 1.5v1.5l-.3 1.5v1.5q0 .8.3 1.4l1-1 1-1.5.9-1.3.8-1.4.8-1.4.6-1.5q.3-.8.5-1.6.4-.8.9-1.4l.1-1.7.4-1.5-.2-1.7q0-1.1-.3-1.6a2 2 0 0 0-1.5-.8q-.8 0-1.5.6t-1 1.3q-.6.5-1 1.2l-.6 1.5-.4 1.6q0 .7 0 1.6l-.5 1.6zm-4.7 14.4-1.3 1.2-1.4.9q-.7.3-1.5.5l-1.5.7q-.8.4-1.4.9-.9.1-1.7.2l-1.6.4h-1.6l-1.6-.1-1.6-.5-1.4-.7q-.7-.5-1.3-1-.3-.9-.5-1.7l-.6-1.5v-1.7l.1-1.6q.3-.8.6-1.6l.6-1.5.3-1.6q.3-.7.5-1.5.6-.7 1-1.3l.8-1.5.8-1.4q.3-.7.7-1.5.6-.5 1.1-1.2l1-1.3.9-1.3 1-1.4-1.5-.7q-.6-.5-1.4-1-.7-.3-1.5-.7l-1.2-1-1.4-.4-1.4-.4q-.5 0-.5.7-.1.4.4 1.5c.5 1.1.3 1.7.3 2.2q0 1.1-.6 1.9-.8.8-1.8.8-1.2 0-1.8-.8-.4-.7-.3-1.9 0-.7.4-1.6l.5-1.7q.5-.7 1.2-1.3l1-1.4q.8-.5 1.7-.9l1.6-.7q1-.3 1.8-.4 1.2 0 2 .4l2 1q.9.8 1.4 1.2 1.3.7 1.9.7c.8 0 1-.9 1.3-1.3l.8-1.4q.6-.6 1.4-.4 1.2 0 1.3 1.2c0 .4-.6.7-1 1.1-.4.3-.6 1-1 1.2l-1.3.8q-.6.3-1.1 1l-.8 1.6q-.3.7-.7 1.5-.5.7-1 1.4l-.8 1.5-.5 1.6-.6 1.7-.5 1.6q-.2.8-.3 1.6l-.6 1.7-.2 1.6q-.1 1-.4 1.7l.1 1.6q.2.8.5 1.5l.5 1.4 1 1q.6.6 1.3.8t1.5.5l1.5-.3 1.6-.3 1.5-.3 1.4-.7 1.2-1q-.3-.6-.4-1.4 0-.7.2-1.5l-.2-1.5.1-1.7.2-1.6.3-1.6.5-1.6.3-1.6.7-1.6q0-.8.2-1.6l.8-1.5.7-1.5.7-1.5q.6-.6 1-1.3l.8-1.4 1-1.4q.6-.8 1.3-1.4.9-.8 1.6-1.2 1-.4 2-.4.9.1 1.6.8.8.4 1.3 1.2t.4 1.8q.3.9.4 1.9l-.3 1.6-.3 1.6-.4 1.6-.6 1.5-.6 1.5q-.4.7-.9 1.4-.2.7-.5 1.5l-.9 1.4q-.2.7-.8 1.4t-1 1.2l-1 1.3-1.2 1.2-1 1.3.4 1.8q.5.8 1 1.4l1.3 1.2q.8.7 1.5.9h1.8l1.7-.1q.8-.1 1.6-.4t1.4-1q.8-.4 1.3-1l1.2-1.2 1.1-1.3.8-1.6q.6-.6 1-1.3l.8-1.6q.2-.8.3-1.7l.6-1.6.3-1.7q.1-.8.4-1.7l.1-1.7.2-1.6q-.1-.7-.4-1.6 0-.7-.2-1.6l-.5-1.6-.3-1.3q-.3-.7-.3-1.3 0-1 .9-1.7.6-.7 1.7-.7.9 0 1.6.6t1.2 1.5v7l-.3 1.7c0 .6-.5 1-.6 1.6l-.4 1.6-.6 1.6-.4 1.7-.5 1.6-.8 1.5-.6 1.6-.8 1.5-1.1 1.3-1 1.3-1 1.4-1 1.4-1.2 1.2-1.5 1-1.5.7-1.5.7q-.7.6-1.5.8l-1.7.3-1.7.2-1.6-.3q-.9 0-1.6-.4-.9-.1-1.6-.5l-1.3-1q-.7-.5-1.2-1.2t-.8-1.6"/></svg><text x="92" y="44" text-anchor="middle" font-size="7.6" letter-spacing=".4" fill="currentColor" font-family="EB Garamond,serif">22.03.27</text></svg>
       <header class="lt-head">
         <h2 id="rsvpH" lang="en" data-t="rsvpTitle">Kindly Reply</h2>
         <p class="sub-th" data-t="rsvpSub">กรุณายืนยันการเข้าร่วมงาน</p>
         <p class="note" data-t="rsvpNote" data-opt></p>
       </header>
       <form id="form" novalidate>
-        <fieldset><legend class="legend">จะมาร่วมงานไหม</legend>
+        <fieldset><legend class="vh">จะมาร่วมงานไหม</legend>
           <div class="choice">
             <input type="radio" name="attending" id="yes" value="yes" checked><label for="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ยินดีเข้าร่วม</label>
             <input type="radio" name="attending" id="no" value="no"><label for="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ไม่สะดวก</label>
@@ -578,15 +605,14 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
         <div id="more">
           <fieldset id="evFs" aria-describedby="evErr"><legend class="legend">มาร่วมงานช่วงไหน</legend>
             <div class="choice three">
-              <input type="radio" name="event" id="evM" value="morning"><label for="evM">งานเช้า<small>14.00</small></label>
+              <input type="radio" name="event" id="evM" value="morning"><label for="evM">งานเช้า<small>14.30</small></label>
               <input type="radio" name="event" id="evE" value="evening"><label for="evE">งานเย็น<small>18.00</small></label>
-              <input type="radio" name="event" id="evB" value="both"><label for="evB">ทั้งสองงาน<small>14.00 + 18.00</small></label>
+              <input type="radio" name="event" id="evB" value="both"><label for="evB">ทั้งสองงาน<small>14.30 - 18.00</small></label>
             </div>
             <p class="err" id="evErr" hidden>กรุณาเลือกช่วงที่จะมาร่วมงาน</p>
           </fieldset>
           <div class="f"><span id="gl">จำนวนผู้มาร่วมงาน (รวมตัวคุณ)</span>
             <div class="stepper" role="group" aria-labelledby="gl"><button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="guests" aria-live="polite">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button></div></div>
-          <label class="f"><span>อาหารที่แพ้หรือไม่ทาน (ถ้ามี)</span><input class="fi" type="text" id="diet" name="diet" autocomplete="off"></label>
         </div>
         <label class="f"><span>คำอวยพรถึงบ่าวสาว (ถ้ามี)</span><textarea class="fi lined" id="msg" name="message" rows="3"></textarea></label>
         <label class="f sign"><span>ลงชื่อ (ชื่อ–นามสกุล)</span><input class="fi" type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameErr" aria-invalid="false"></label>
@@ -595,12 +621,13 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
         <button class="send-btn" id="send" type="submit">ลงชื่อและส่งคำตอบ</button>
         <p class="demo" id="demoNote" hidden>โหมดตัวอย่าง: ยังไม่ได้เชื่อม Google Sheets คำตอบจะยังไม่ถูกบันทึก</p>
       </form>
+      <div class="fc" aria-hidden="true"><div class="fc-bot"></div><div class="fc-top"><div class="fc-f"></div><div class="fc-b" id="fcBack"></div></div></div>
       <div class="lt-sum" id="ltSum" hidden><p class="m-from">จาก<b id="mFrom"></b></p><p class="m-ans" id="mAns"></p></div>
     </div>
     <div class="evb evb-front" aria-hidden="true">
-      <img class="ev-pic" data-slot="envFront" alt=""><svg class="ev ev-pocket" viewBox="0 0 142 100" preserveAspectRatio="none"><path class="pk" d="M0 0L72 55 0 100z"/><path class="pk" d="M142 0L70 55l72 45z"/><path class="pk pb" d="M0 100L71 45l71 55z"/></svg>
-      <span class="ev-flap ev-flap-f"><img class="ev-pic" data-slot="envFlap" alt=""><svg viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 0h142L74.2 56.6q-3.2 2.4-6.4 0z"/></svg></span>
-      <span class="ev-seal"><img class="ev-pic" data-slot="envSeal" alt=""><span class="ev-wax"><svg viewBox="0 0 100 100"><use href="#wax"/></svg><img src="assets/logo-sm-light.png" alt="" width="560" height="495"></span></span>
+      <img class="ev-pic" loading="lazy" decoding="async" data-slot="envFront" alt=""><svg class="ev ev-pocket" viewBox="0 0 142 100" preserveAspectRatio="none"><path class="pk" d="M0 0L72 55 0 100z"/><path class="pk" d="M142 0L70 55l72 45z"/><path class="pk pb" d="M0 100L71 45l71 55z"/></svg>
+      <span class="ev-flap ev-flap-f"><img class="ev-pic" loading="lazy" decoding="async" data-slot="envFlap" alt=""><svg viewBox="0 0 142 60" preserveAspectRatio="none"><path d="M0 0h142L74.2 56.6q-3.2 2.4-6.4 0z"/></svg></span>
+      <span class="ev-seal"><img class="ev-pic" loading="lazy" decoding="async" data-slot="envSeal" alt=""><span class="ev-wax"><svg viewBox="0 0 100 100"><use href="#wax"/></svg><img src="assets/logo-sm-light.png" alt="" width="560" height="495"></span></span>
     </div>
     <div class="thanks" id="thanks" hidden>
       <p class="script" lang="en" data-t="thanksScript" aria-hidden="true">Thank you</p>
@@ -643,7 +670,7 @@ if (previewMode) document.body.classList.add('pv');
 const dBg = $('.dress-bg'), dVid = $('.dress-bg video');
 let dList = [], dIdx = 0, dSig = '', dSeen = false;
 function dressMedia(){
-  const l = ['dressVideo', 'dressVideo2'].map(k => (SITE[k] || {}).src || '').filter(Boolean), sig = l.join('|');
+  const l = ['dressVideo', 'dressVideo2', 'dressVideo3', 'dressVideo4'].map(k => (SITE[k] || {}).src || '').filter(Boolean), sig = l.join('|');
   const po = ((SITE.photos || {}).dressPoster || {}).src || '';
   dBg.style.backgroundImage = po ? `url("${po.replace(/"/g, '%22')}")` : '';
   if (sig === dSig) return; dSig = sig; dList = l; dIdx = 0; dVid.loop = l.length === 1;
@@ -667,7 +694,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(
 }), { rootMargin:'300px 0px' }).observe($('#dress'));
 
 function render(){
-  CONFIG = { eventDate: SITE.eventDate || '2027-03-22T14:00:00+07:00', scriptUrl: SITE.scriptUrl || '',
+  CONFIG = { eventDate: SITE.eventDate || '2027-03-22T14:30:00+07:00', scriptUrl: SITE.scriptUrl || '',
     mapUrl: SITE.mapUrl || 'https://www.google.com/maps/search/?api=1&query=The+Signature+Hotel+Airport' };
   target = new Date(CONFIG.eventDate).getTime();
   document.title = `${T('nameA','Lee')} & ${T('nameB','Praew')} · ${T('heroDate','')}`;
@@ -688,7 +715,7 @@ function render(){
   let n = 0; $$('.sec').forEach(s => { if (!s.hidden) { const num = $('.num', s); if (num) num.textContent = String(++n).padStart(2, '0'); } });
 
   const tl = Array.isArray(SITE.timeline) ? SITE.timeline : [];
-  $('#tlItems').innerHTML = tl.map(it => `<li><span class="t" lang="en">${esc(it.timeEn||it.time||'')}</span><span class="dot" aria-hidden="true"></span><span class="ic">${svgIcon(it.icon)}</span><span class="tx">${it.en ? `<span class="en" lang="en">${esc(it.en)}</span>` : ''}<span class="th">${esc(it.th||'')}${it.timeEn && it.time ? ` · ${esc(it.time)} น.` : ''}</span></span></li>`).join('');
+  $('#tlItems').innerHTML = tl.map(it => `<li><span class="t" lang="en">${esc(it.timeEn||it.time||'')}</span><span class="dot" aria-hidden="true"></span><span class="ic">${svgIcon(it.icon)}</span><span class="tx">${it.en ? `<span class="en" lang="en">${esc(it.en)}</span>` : ''}<span class="th">${esc(it.th||'')}${it.timeEn && it.time ? ` ${esc(it.time)} น.` : ''}</span></span></li>`).join('');
   const dr = Array.isArray(SITE.dress) ? SITE.dress : [];
   $('#sw').innerHTML = dr.map(d => `<li><i style="--c:${esc(d.color||'#999')}" aria-hidden="true"></i><span lang="en">${esc(d.name||'')}</span></li>`).join('');
   if (ICONS.locket && $('#locket')) { $('#locket').setAttribute('viewBox', ICONS.locket.vb); $('#locket').innerHTML = ICONS.locket.d; }
@@ -700,6 +727,10 @@ function render(){
     else { img.removeAttribute('src'); img.hidden = true; box && box.classList.add('empty'); }
   });
   const lp = ((SITE.photos || {}).rsvpPaper || {}).src || '', lt = $('#letter');
+  const cf = ((SITE.photos || {}).cardFront || {}).src || '', cb = ((SITE.photos || {}).cardBack || {}).src || cf;
+  lt.classList.toggle('has-card', !!cf);
+  if (cf) { lt.style.setProperty('--cf', `url("${cf.replace(/"/g, '%22')}")`); lt.style.setProperty('--cb', `url("${cb.replace(/"/g, '%22')}")`); }
+  else { lt.style.removeProperty('--cf'); lt.style.removeProperty('--cb'); }
   lt.classList.toggle('has-img', !!lp); if (lp) lt.style.setProperty('--lp-img', `url("${lp.replace(/"/g, '%22')}")`); else lt.style.removeProperty('--lp-img');
   dressMedia();
   const pb = SITE.pageBg || {}, band = $('#schedule');
@@ -988,24 +1019,41 @@ function centerAt(box, yIn){
   const y = scrollY + box.getBoundingClientRect().top + yIn - innerHeight / 2;
   if (lenis) lenis.scrollTo(y, { duration:.9 }); else scrollTo({ top:y, behavior:reduce ? 'auto' : 'smooth' });
 }
+/* โหลดรูปการ์ดล่วงหน้า (ตอนเริ่มกรอกฟอร์ม) จะได้ไม่กะพริบตอนพับ */
+let cardPre;
+function preloadCard(){
+  if (cardPre) return cardPre;
+  const ph = SITE.photos || {}, l = [(ph.cardFront || {}).src, (ph.cardBack || {}).src, (ph.envBack || {}).src, (ph.envFront || {}).src, (ph.envFlap || {}).src, (ph.envSeal || {}).src].filter(Boolean);
+  return cardPre = Promise.all(l.map(u => { const i = new Image(); i.src = u; return (i.decode ? i.decode() : Promise.resolve()).catch(() => {}); }));
+}
 async function postLetter(){
-  const post = $('#reply'), L = $('#letter'), envs = $$('.evb', post), env = envs[1];
+  const post = $('#reply'), L = $('#letter'), envs = $$('.evb', post);
   const w = L.offsetWidth, h0 = L.offsetHeight;
-  const envW = Math.min(w * 1.04, innerWidth - 24), envH = envW / 1.42, cardW = envW * .9, cardH = envH * .84;
+  const envW = Math.min(w * 1.04, innerWidth - 24), envH = envW / 1.708;
+  const cardW = envW * .84, cardH = cardW * 1.24, fh = cardH / 2;
   const instant = reduce;
   post.classList.toggle('instant', instant);
+  const pre = preloadCard();
+  $('#fcBack').innerHTML = $('#ltSum').innerHTML.replace(/ id="[^"]*"/g, '');
+  /* 1) ตัวหนังสือในฟอร์มจางหาย แล้วจดหมายหดเป็นขนาดการ์ด */
   L.style.width = w + 'px'; L.style.height = h0 + 'px'; void L.offsetWidth;
   L.classList.add('folding'); if (!instant) await wait(320);
-  form.hidden = true; $('#ltSum').hidden = false; L.classList.add('card');
+  form.hidden = true; L.classList.add('shrink');
   L.style.width = cardW + 'px'; L.style.height = cardH + 'px';
-  const top = L.offsetTop + cardH * .5;
-  /* ส่วน RSVP อยู่ท้ายหน้า พอจดหมายพับสั้นลง หน้าจะสั้นจนเลื่อนซองมากลางจอไม่ได้ จึงกันที่ว่างด้านล่างไว้ */
+  if (!instant) { centerAt(post, L.offsetTop + cardH / 2); await Promise.race([Promise.all([pre, wait(700)]), wait(1600)]); }
+  /* 2) เปลี่ยนเป็นการ์ดกระดาษจริง แล้วพับครึ่งบนลงมา */
+  L.classList.add('card2'); void L.offsetWidth;
+  if (!instant) await wait(120);
+  L.classList.add('folded'); if (!instant) await wait(1150);
+  /* 3) ซองเลื่อนขึ้นมาจากด้านล่าง → การ์ดลงซอง → ปิดฝา → ประทับตรา */
+  const foldTop = L.offsetTop + fh, top = foldTop + fh * .55;
+  /* ส่วน RSVP อยู่ท้ายหน้า กันที่ว่างด้านล่างไว้ให้เลื่อนซองมากลางจอได้ */
   post.style.minHeight = Math.ceil(top + envH / 2 + innerHeight / 2) + 'px';
   envs.forEach(e => { e.style.width = envW + 'px'; e.style.top = top + 'px'; });
   thanks.style.marginTop = Math.max(0, top + envH - (L.offsetTop + cardH)) + 32 + 'px';
-  if (!instant) { centerAt(post, top + envH / 2); await wait(800); }
+  if (!instant) { centerAt(post, top + envH / 2); await wait(700); }
   post.classList.add('ev-in'); if (!instant) await wait(950);
-  L.style.transform = `translateY(${(top + envH * .08 - L.offsetTop).toFixed(1)}px)`;
+  L.style.transform = `translateY(${(top + envH * .055 - foldTop).toFixed(1)}px)`; post.classList.add('in-env');
   if (!instant) await wait(850);
   post.classList.add('closed'); if (!instant) await wait(750);
   post.classList.add('sealed'); if (!instant) await wait(450);
@@ -1013,8 +1061,8 @@ async function postLetter(){
 }
 function resetLetter(){
   const post = $('#reply'), L = $('#letter');
-  post.classList.add('instant'); post.classList.remove('ev-in', 'closed', 'sealed'); thanks.style.marginTop = ''; post.style.minHeight = '';
-  L.classList.remove('folding', 'card'); L.style.cssText = ''; L.style.setProperty('--lp-img', ''); render(); $('#ltSum').hidden = true;
+  post.classList.add('instant'); post.classList.remove('ev-in', 'closed', 'sealed', 'in-env'); thanks.style.marginTop = ''; post.style.minHeight = '';
+  L.classList.remove('folding', 'card', 'shrink', 'card2', 'folded'); $('#fcBack').innerHTML = ''; L.style.cssText = ''; L.style.setProperty('--lp-img', ''); render(); $('#ltSum').hidden = true;
   thanks.hidden = true; form.hidden = false; void L.offsetWidth; post.classList.remove('instant');
 }
 
@@ -1043,9 +1091,9 @@ form.addEventListener('submit', async e => {
   const attending = form.attending.value, ev = form.event.value;
   if (attending === 'yes' && !ev) { $('#evErr').hidden = false; $('#evM').focus(); return; }
   $('#evErr').hidden = true;
-  const EVT = { morning:'งานเช้า (14.00)', evening:'งานเย็น (18.00)', both:'ทั้งสองงาน' };
+  const EVT = { morning:'งานเช้า (14.30)', evening:'งานเย็น (18.00)', both:'ทั้งสองงาน (14.30-18.00)' };
   const data = { timestamp:new Date().toISOString(), name, attending: attending === 'yes' ? 'ยินดีเข้าร่วม' : 'ไม่สะดวก', event: attending === 'yes' ? EVT[ev] : '',
-    guests: attending === 'yes' ? n : 0, diet: attending === 'yes' ? $('#diet').value.trim() : '', message: $('#msg').value.trim() };
+    guests: attending === 'yes' ? n : 0, diet: '', message: $('#msg').value.trim() };
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
   try {
     if (CONFIG.scriptUrl) await fetch(CONFIG.scriptUrl, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(data) });
@@ -1066,6 +1114,7 @@ function keepInView(el){
   const y = scrollY + r.top - vh * .35;
   if (lenis) lenis.scrollTo(y, { immediate:true }); else scrollTo(0, y);
 }
+form.addEventListener('focusin', () => preloadCard(), { once:true });
 form.addEventListener('focusin', e => { const el = e.target.closest('input[type=text],textarea'); if (!el) return; setTimeout(() => keepInView(el), 350); });
 if (window.visualViewport) visualViewport.addEventListener('resize', () => { const el = document.activeElement; if (el && form.contains(el) && el.matches('input[type=text],textarea')) keepInView(el); });
 $('#again').onclick = () => { resetLetter(); centerOn($('#letter')); nameIn.focus({ preventScroll:true }); };
