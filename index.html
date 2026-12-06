@@ -218,9 +218,8 @@ img.alogo:not([src]){visibility:hidden}
 .dress{position:relative;overflow:hidden;isolation:isolate}
 .dress-bg{position:absolute;inset:0;z-index:-1;background:var(--moss) center/cover no-repeat}
 body:not(.pv) .dress .slot.empty{display:none}
-.dress-bg video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;transform:scale(1.04)}
-.dress-bg.on video{opacity:1}
-.dress-bg.swap video{opacity:0;transition-duration:.25s}
+.dress-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;transform:scale(1.04)}
+.dress-bg video.cur{opacity:1}
 .dress-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(52,51,30,.72),rgba(52,51,30,.58) 45%,rgba(52,51,30,.74));pointer-events:none}
 .dress .eyebrow{font:italic 400 clamp(44px,12vw,72px)/1.1 var(--ital)}
 .dress .slot{width:min(46vw,196px);aspect-ratio:4/5;margin:22px auto 0;background-color:rgba(0,0,0,.12)}
@@ -255,9 +254,9 @@ body:not(.pv) .dress .slot.empty{display:none}
 
 /* --- 06 RSVP: ฟอร์มเป็นจดหมาย → กดลงชื่อ → ซองประกบซ้าย/ขวา/ล่าง → จดหมายลงซอง → ปิดซอง ประทับตรา --- */
 .sec.rsvp{padding-top:clamp(64px,10vw,110px)}
-.post{position:relative;max-width:560px;margin:0 auto;overflow-anchor:none}
+.post{position:relative;max-width:560px;margin:0 auto;overflow-anchor:none;display:flow-root}
 .rl{position:relative;z-index:2;margin:0 auto;background:#fbf9f2 var(--grain);padding:clamp(40px,8vw,60px) clamp(22px,6.4vw,56px) clamp(36px,7vw,52px);text-align:left;box-shadow:0 26px 50px -30px rgba(34,35,27,.45),0 1px 3px rgba(34,35,27,.08);transition:height .6s cubic-bezier(.6,0,.2,1),width .6s cubic-bezier(.6,0,.2,1),padding .6s ease,transform .8s cubic-bezier(.55,0,.25,1)}
-.rl::before{content:"";position:absolute;inset:8px;border:1px solid rgba(34,35,27,.22);pointer-events:none}
+.rl::before{content:"";position:absolute;inset:8px;border:1px solid rgba(34,35,27,.22);pointer-events:none;transition:opacity .4s ease}
 .rl.has-img{background:#fbf9f2 var(--lp-img) center/cover no-repeat}
 .rl.has-img::before{display:none}
 .postmark{position:absolute;top:clamp(18px,4vw,28px);right:clamp(16px,4vw,28px);width:clamp(104px,27vw,136px);color:var(--olive);opacity:.8;transform:rotate(-8deg);transition:opacity .3s ease}
@@ -309,12 +308,13 @@ body:not(.pv) .dress .slot.empty{display:none}
 .post.sealed .ev-seal{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .post.instant *{transition:none!important}
 /* การ์ดกระดาษจริง: จดหมายหดเป็นการ์ด → ครึ่งบนพับลงมา (เห็นหลังกระดาษ) → ลงซอง */
-.rl.shrink{padding:0}
+.rl.shrink{padding:0;background-color:#fbfaee}
+.rl.shrink::before{opacity:0}
 .rl.shrink>:not(.fc){display:none}
 .fc{display:none;position:absolute;inset:0;pointer-events:none}
-.rl.card2{background:none!important;box-shadow:none}
-.rl.card2::before{display:none}
-.rl.card2 .fc{display:block}
+.rl.card2 .fc{display:block;animation:fcIn .35s ease both}
+@keyframes fcIn{from{opacity:0}}
+.rl.bare{background:none!important;box-shadow:none}
 .fc-bot,.fc-top{position:absolute;left:0;width:100%;height:50%}
 .fc-bot{bottom:0;background:#fbf9f2 var(--grain);filter:drop-shadow(0 16px 18px rgba(34,35,27,.2))}
 .fc-top{top:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:perspective(1400px) rotateX(0deg);transition:transform 1.05s cubic-bezier(.55,.05,.25,1)}
@@ -417,7 +417,7 @@ footer{background:var(--white);text-align:center;padding:76px var(--pad) calc(54
 .js .mo-reel{opacity:0;transform:translateX(30%) rotate(-6deg);transition:opacity .9s ease,transform 1.4s cubic-bezier(.2,.75,.2,1)}
 .js .mo-reel.in{opacity:1;transform:rotate(-2.5deg)}
 /* จดหมาย RSVP: ลอยขึ้น แล้วตราไปรษณีย์กระแทกลง */
-.js .rl.rv{transition:opacity 1s ease,height .6s cubic-bezier(.6,0,.2,1),width .6s cubic-bezier(.6,0,.2,1),padding .6s ease,transform .8s cubic-bezier(.55,0,.25,1)}
+.js .rl.rv{transition:opacity 1s ease,height .6s cubic-bezier(.6,0,.2,1),width .6s cubic-bezier(.6,0,.2,1),margin-top .6s cubic-bezier(.6,0,.2,1),padding .6s ease,background-color .6s ease,box-shadow .4s ease,transform .8s cubic-bezier(.55,0,.25,1)}
 .js .mo-letter{transform:translateY(40px) rotate(-1deg)}
 .js .mo-letter.in{transform:none}
 .js .mo-letter .postmark{opacity:0;transform:rotate(-8deg) scale(1.6)}
@@ -561,7 +561,7 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
 
 <!-- ============ 04 Dress code ============ -->
 <section class="sec moss dk dress" id="dress" data-section="dress" data-goto="dress" aria-labelledby="drH">
-  <div class="dress-bg" aria-hidden="true"><video muted playsinline preload="none" disablepictureinpicture></video></div>
+  <div class="dress-bg" aria-hidden="true"><video muted playsinline preload="none" disablepictureinpicture></video><video muted playsinline preload="none" disablepictureinpicture></video></div>
   <p class="eyebrow wr" lang="en"><span class="write" data-t="dressEyebrow">what to wear</span></p>
   <div class="slot rv" data-hint="รูปเล็ก แนวตั้ง 4:5"><img data-slot="detail" alt="" loading="lazy"></div>
   <h2 class="rv" id="drH" lang="en" data-t="dressTitle">Dress Code</h2>
@@ -667,30 +667,40 @@ if (previewMode) document.body.classList.add('pv');
 
 /* ---------- ใส่ข้อมูลจาก SITE ลงหน้าเว็บ (เรียกซ้ำได้ — admin ใช้ตอนดูตัวอย่าง) ---------- */
 /* วิดีโอพื้นหลัง Dress code */
-const dBg = $('.dress-bg'), dVid = $('.dress-bg video');
-let dList = [], dIdx = 0, dSig = '', dSeen = false;
+const dBg = $('.dress-bg'), dVids = $$('.dress-bg video');
+let dList = [], dIdx = 0, dCur = 0, dSig = null, dSeen = false;
+/* ตั้งคลิปให้เครื่องเล่นตัวที่ซ่อนอยู่ โหลดรอไว้ก่อน พอคลิปปัจจุบันจบก็สลับแบบค่อยๆ จาง ไม่มีจังหวะว่าง */
+function dLoad(v, i){ const u = dList[i % dList.length]; if (v.dataset.src !== u) { v.dataset.src = u; v.src = u; v.preload = 'auto'; v.load(); } }
 function dressMedia(){
   const l = ['dressVideo', 'dressVideo2', 'dressVideo3', 'dressVideo4'].map(k => (SITE[k] || {}).src || '').filter(Boolean), sig = l.join('|');
   const po = ((SITE.photos || {}).dressPoster || {}).src || '';
   dBg.style.backgroundImage = po ? `url("${po.replace(/"/g, '%22')}")` : '';
-  if (sig === dSig) return; dSig = sig; dList = l; dIdx = 0; dVid.loop = l.length === 1;
-  dBg.classList.remove('on'); dVid.removeAttribute('src');
+  if (sig === dSig) return; dSig = sig; dList = l; dIdx = 0; dCur = 0;
+  dVids.forEach(v => { v.pause(); v.classList.remove('cur'); v.removeAttribute('src'); delete v.dataset.src; v.loop = l.length === 1; });
   if (dSeen) dressPlay();
 }
 function dressPlay(){
   if (!dList.length) return;
-  if (!dVid.getAttribute('src')) { dVid.src = dList[dIdx]; dVid.load(); }
-  if (reduce) { dVid.preload = 'metadata'; dVid.addEventListener('loadeddata', () => dBg.classList.add('on'), { once:true }); return; }
-  const p = dVid.play(); if (p && p.catch) p.catch(() => {});
+  const v = dVids[dCur];
+  dLoad(v, dIdx);
+  if (reduce) { v.preload = 'metadata'; v.addEventListener('loadeddata', () => v.classList.add('cur'), { once:true }); return; }
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
+  if (dList.length > 1) dLoad(dVids[1 - dCur], dIdx + 1);
 }
-dVid.addEventListener('playing', () => dBg.classList.add('on'));
-dVid.addEventListener('ended', () => {
-  if (dList.length < 2) return;
-  dBg.classList.add('swap');
-  setTimeout(() => { dIdx = (dIdx + 1) % dList.length; dVid.src = dList[dIdx]; dVid.load(); dVid.play().catch(() => {}); dBg.classList.remove('swap'); }, 250);
+dVids.forEach((v, n) => {
+  v.addEventListener('playing', () => { if (n === dCur) v.classList.add('cur'); });
+  v.addEventListener('ended', () => {
+    if (n !== dCur || dList.length < 2) return;
+    const nx = dVids[1 - dCur];
+    dIdx = (dIdx + 1) % dList.length; dCur = 1 - dCur;
+    dLoad(nx, dIdx); try { nx.currentTime = 0; } catch (e) {}
+    const p = nx.play(); if (p && p.catch) p.catch(() => {});
+    nx.classList.add('cur'); v.classList.remove('cur');
+    setTimeout(() => { if (dCur !== n) dLoad(v, dIdx + 1); }, 900);
+  });
 });
 if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { dSeen = true; dressPlay(); } else if (!dVid.paused) dVid.pause();
+  if (e.isIntersecting) { dSeen = true; dressPlay(); } else dVids.forEach(v => { if (!v.paused) v.pause(); });
 }), { rootMargin:'300px 0px' }).observe($('#dress'));
 
 function render(){
@@ -1040,19 +1050,25 @@ async function postLetter(){
   const pre = preloadCard();
   $('#fcBack').innerHTML = $('#ltSum').innerHTML.replace(/ id="[^"]*"/g, '');
   /* คำนวณตำแหน่งทั้งหมดไว้ก่อน แล้วเลื่อนจอครั้งเดียว ให้เห็นทั้งการ์ดและซองโดยไม่ต้องเลื่อนอีก */
-  const L0 = L.offsetTop, foldTop = L0 + fh, top = foldTop + fh * .55, mid = (L0 + top + envH) / 2;
-  post.style.minHeight = Math.ceil(Math.max(top + envH + 40, mid + innerHeight / 2)) + 'px';
+  /* วางการ์ดไว้ช่วงบนของจอที่กำลังดูอยู่ ให้การ์ดและซองอยู่ในจอเดียวกันโดยไม่ต้องเลื่อน */
+  const postY = post.getBoundingClientRect().top, vh = innerHeight;
+  const want = -postY + Math.max(12, vh * .06) - L.offsetTop;
+  const shift = Math.round(Math.min(Math.max(want, 0), h0 - cardH));
+  const L0 = L.offsetTop + shift, foldTop = L0 + fh, top = foldTop + fh * .55, mid = (L0 + top + envH) / 2;
+  const fits = postY + L0 >= 0 && postY + top + envH + 16 <= vh;
+  /* ไม่ให้หน้าสั้นลงระหว่างแอนิเมชัน (ถ้าอยู่ท้ายหน้า จอจะกระตุกขึ้น) */
+  post.style.minHeight = Math.ceil(Math.max(post.offsetHeight, top + envH + 40, fits ? 0 : mid + innerHeight / 2)) + 'px';
   envs.forEach(e => { e.style.width = envW + 'px'; e.style.top = top + 'px'; });
   /* 1) ตัวหนังสือในฟอร์มจางหาย แล้วจดหมายหดเป็นขนาดการ์ด */
   L.style.width = w + 'px'; L.style.height = h0 + 'px'; void L.offsetWidth;
   L.classList.add('folding'); if (!instant) await wait(320);
   form.hidden = true; L.classList.add('shrink');
-  L.style.width = cardW + 'px'; L.style.height = cardH + 'px';
+  L.style.width = cardW + 'px'; L.style.height = cardH + 'px'; L.style.marginTop = shift + 'px';
   thanks.style.marginTop = Math.max(0, top + envH - (L0 + cardH)) + 32 + 'px';
-  if (!instant) { centerAt(post, mid); await Promise.race([Promise.all([pre, wait(900)]), wait(1800)]); }
+  if (!instant) { if (!fits) centerAt(post, mid); await Promise.race([Promise.all([pre, wait(900)]), wait(1800)]); }
   /* 2) เปลี่ยนเป็นการ์ดกระดาษจริง แล้วพับครึ่งบนลงมา */
-  L.classList.add('card2'); void L.offsetWidth;
-  if (!instant) await wait(120);
+  L.classList.add('card2'); if (!instant) await wait(360);
+  L.classList.add('bare'); if (!instant) await wait(80);
   L.classList.add('folded'); if (!instant) await wait(1150);
   /* 3) ซองเลื่อนขึ้นมาจากด้านล่าง → การ์ดลงซอง → ปิดฝา → ประทับตรา (จอไม่เลื่อนแล้ว) */
   post.classList.add('ev-in'); if (!instant) await wait(950);
@@ -1066,7 +1082,7 @@ async function postLetter(){
 function resetLetter(){
   const post = $('#reply'), L = $('#letter');
   post.classList.add('instant'); post.classList.remove('ev-in', 'closed', 'sealed', 'in-env'); thanks.style.marginTop = ''; post.style.minHeight = '';
-  L.classList.remove('folding', 'card', 'shrink', 'card2', 'folded'); $('#fcBack').innerHTML = ''; L.style.cssText = ''; L.style.setProperty('--lp-img', ''); render(); $('#ltSum').hidden = true;
+  L.classList.remove('folding', 'card', 'shrink', 'card2', 'bare', 'folded'); $('#fcBack').innerHTML = ''; L.style.cssText = ''; L.style.setProperty('--lp-img', ''); render(); $('#ltSum').hidden = true;
   thanks.hidden = true; form.hidden = false; void L.offsetWidth; post.classList.remove('instant');
 }
 
