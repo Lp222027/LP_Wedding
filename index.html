@@ -618,7 +618,6 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
         <p class="err" id="nameErr" hidden>กรุณาลงชื่อ เพื่อให้เรารู้ว่าเป็นคำตอบของใคร</p>
         <p class="err" id="sendErr" hidden>ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วกดส่งอีกครั้ง</p>
         <button class="send-btn" id="send" type="submit">ลงชื่อและส่งคำตอบ</button>
-        <p class="demo" id="demoNote" hidden>โหมดตัวอย่าง: ยังไม่ได้เชื่อม Google Sheets คำตอบจะยังไม่ถูกบันทึก</p>
       </form>
       <div class="fc" aria-hidden="true"><div class="fc-bot"></div><div class="fc-top"><div class="fc-f"></div><div class="fc-b" id="fcBack"></div></div></div>
       <div class="lt-sum" id="ltSum" hidden><p class="m-from">จาก<b id="mFrom"></b></p><p class="m-ans" id="mAns"></p></div>
@@ -718,7 +717,6 @@ function render(){
   target = new Date(CONFIG.eventDate).getTime();
   document.title = `${T('nameA','Lee')} & ${T('nameB','Praew')} · ${T('heroDate','')}`;
   $('#mapBtn').href = CONFIG.mapUrl;
-  $('#demoNote').hidden = !!CONFIG.scriptUrl;
 
   $$('[data-t]').forEach(el => { const v = get('text.' + el.dataset.t); if (v !== undefined && v !== null) el.innerHTML = esc(v).replace(/\n/g, '<br>'); });
   $$('[data-opt]').forEach(el => { el.hidden = !T(el.dataset.t, ''); });
