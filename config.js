@@ -6,7 +6,7 @@
    ==================================================================== */
 window.SITE = {
   "eventDate": "2027-03-22T14:30:00+07:00",
-  "scriptUrl": "",
+  "scriptUrl": "https://script.google.com/macros/s/AKfycbxdcx-4TTaiG0ro3aPDYXO0TTBlZY113-RdCK0Td21rGMw-yxMhbZH81uPGHUtJbRsQ/exec",
   "siteUrl": "https://lp222027.github.io/LP_Wedding/",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=The+Signature+Hotel+Airport",
 
