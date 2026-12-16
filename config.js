@@ -66,7 +66,8 @@ window.SITE = {
 
     "bar6": "RSVP",
     "rsvpTitle": "Kindly Reply",
-    "rsvpSub": "กรุณายืนยันการเข้าร่วมงาน",
+    "rsvpSub": "กรอกฟอร์มเพื่อยืนยันการเข้าร่วมงาน",
+    "rsvpDeadline": "กรุณาตอบรับภายในวันที่ 15 กุมภาพันธ์ 2570",
     "rsvpNote": "",
     "thanksScript": "Thank you",
     "thanksYesTitle": "แล้วพบกันนะคะ",
