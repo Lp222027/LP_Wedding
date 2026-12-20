@@ -606,6 +606,13 @@ body.film-lock .rsvp-fab{opacity:0;pointer-events:none}
             <input type="radio" name="attending" id="no" value="no"><label for="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ไม่สะดวก</label>
           </div>
         </fieldset>
+        <fieldset id="sideFs" aria-describedby="sideErr"><legend class="legend">เป็นแขกฝ่ายไหน</legend>
+          <div class="choice">
+            <input type="radio" name="side" id="sdG" value="groom"><label for="sdG">แขกฝ่ายเจ้าบ่าว</label>
+            <input type="radio" name="side" id="sdB" value="bride"><label for="sdB">แขกฝ่ายเจ้าสาว</label>
+          </div>
+          <p class="err" id="sideErr" hidden>กรุณาเลือกว่าเป็นแขกฝ่ายไหน</p>
+        </fieldset>
         <div id="more">
           <fieldset id="evFs" aria-describedby="evErr"><legend class="legend">มาร่วมงานช่วงไหน</legend>
             <div class="choice three">
@@ -1119,6 +1126,7 @@ let n = 1;
 $('#plus').onclick = () => { n = Math.min(10, n + 1); guests.textContent = n; };
 $('#minus').onclick = () => { n = Math.max(1, n - 1); guests.textContent = n; };
 $$('input[name=event]').forEach(r => r.addEventListener('change', () => { $('#evErr').hidden = true; }));
+$$('input[name=side]').forEach(r => r.addEventListener('change', () => { $('#sideErr').hidden = true; }));
 /* ปุ่มตอบรับมุมขวาบน: ซ่อนตอนอยู่ที่ฟอร์มแล้ว */
 new IntersectionObserver(es => es.forEach(e => $('#rsvpFab').classList.toggle('away', e.isIntersecting)), { threshold:.15 }).observe($('#reply'));
 $$('input[name=attending]').forEach(r => r.addEventListener('change', () => { more.hidden = form.attending.value === 'no'; }));
@@ -1128,12 +1136,14 @@ form.addEventListener('submit', async e => {
   const name = nameIn.value.trim();
   nameErr.hidden = !!name; nameIn.setAttribute('aria-invalid', name ? 'false' : 'true'); $('#sendErr').hidden = true;
   if (!name) { nameIn.focus(); return; }
-  const attending = form.attending.value, ev = form.event.value;
+  const attending = form.attending.value, ev = form.event.value, side = form.side.value;
+  if (!side) { $('#sideErr').hidden = false; $('#sdG').focus(); return; }
+  $('#sideErr').hidden = true;
   if (attending === 'yes' && !ev) { $('#evErr').hidden = false; $('#evM').focus(); return; }
   $('#evErr').hidden = true;
   const EVT = { morning:'งานเช้า (14.30)', evening:'งานเย็น (18.00)', both:'ทั้งสองงาน (14.30-18.00)' };
   const data = { timestamp:new Date().toISOString(), name, attending: attending === 'yes' ? 'ยินดีเข้าร่วม' : 'ไม่สะดวก', event: attending === 'yes' ? EVT[ev] : '',
-    guests: attending === 'yes' ? n : 0, diet: '', message: $('#msg').value.trim() };
+    guests: attending === 'yes' ? n : 0, diet: '', message: $('#msg').value.trim(), side: side === 'groom' ? 'ฝ่ายเจ้าบ่าว' : 'ฝ่ายเจ้าสาว' };
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
   try {
     if (CONFIG.scriptUrl) await fetch(CONFIG.scriptUrl, { method:'POST', mode:'no-cors', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(data) });
